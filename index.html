@@ -1,0 +1,1830 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Emotional Intelligence — NPTEL 2026 Exam Notes</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0d0f1a;
+    --surface: #13162a;
+    --surface2: #1a1e35;
+    --border: #2a2f50;
+    --accent: #7c6af7;
+    --accent2: #f7a26a;
+    --accent3: #4fd8b0;
+    --accent4: #f76a8a;
+    --text: #e8e9f5;
+    --muted: #8890b0;
+    --mnemonic-bg: #1e1530;
+    --mnemonic-border: #6b5ce7;
+    --answer-bg: #0e1f18;
+    --answer-border: #4fd8b0;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    line-height: 1.7;
+  }
+
+  /* HEADER */
+  .hero {
+    background: linear-gradient(135deg, #0d0f1a 0%, #1a0a2e 50%, #0d1f2d 100%);
+    padding: 60px 40px 50px;
+    text-align: center;
+    border-bottom: 1px solid var(--border);
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse 70% 60% at 50% 0%, rgba(124,106,247,0.15) 0%, transparent 70%);
+  }
+  .hero-badge {
+    display: inline-block;
+    background: rgba(124,106,247,0.15);
+    border: 1px solid rgba(124,106,247,0.4);
+    color: var(--accent);
+    padding: 5px 16px;
+    border-radius: 20px;
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+    font-family: 'DM Mono', monospace;
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 6vw, 3.5rem);
+    font-weight: 900;
+    background: linear-gradient(135deg, #fff 30%, #a8a0ff 70%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 12px;
+  }
+  .hero p {
+    color: var(--muted);
+    font-size: 16px;
+    max-width: 600px;
+    margin: 0 auto 28px;
+  }
+  .hero-stats {
+    display: flex;
+    justify-content: center;
+    gap: 32px;
+    flex-wrap: wrap;
+  }
+  .stat {
+    text-align: center;
+  }
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--accent);
+  }
+  .stat-label { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; }
+
+  /* NAV */
+  .nav {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 0 20px;
+    position: sticky; top: 0; z-index: 100;
+    display: flex;
+    gap: 4px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .nav::-webkit-scrollbar { display: none; }
+  .nav a {
+    color: var(--muted);
+    text-decoration: none;
+    padding: 14px 16px;
+    font-size: 13px;
+    font-weight: 500;
+    white-space: nowrap;
+    border-bottom: 2px solid transparent;
+    transition: all 0.2s;
+  }
+  .nav a:hover { color: var(--text); border-color: var(--accent); }
+
+  /* LAYOUT */
+  .container { max-width: 980px; margin: 0 auto; padding: 40px 20px 80px; }
+
+  /* WEEK SECTION */
+  .week-section {
+    margin-bottom: 60px;
+    animation: fadeUp 0.5s ease both;
+  }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .week-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 28px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--border);
+  }
+  .week-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--accent);
+    background: rgba(124,106,247,0.1);
+    border: 1px solid rgba(124,106,247,0.3);
+    padding: 4px 12px;
+    border-radius: 4px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+  .week-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--text);
+  }
+
+  /* MASTER MNEMONIC */
+  .master-mnemonic {
+    background: var(--mnemonic-bg);
+    border: 1px solid var(--mnemonic-border);
+    border-left: 4px solid var(--mnemonic-border);
+    border-radius: 10px;
+    padding: 20px 24px;
+    margin-bottom: 24px;
+  }
+  .master-mnemonic .mm-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 10px;
+  }
+  .master-mnemonic .mm-phrase {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #c4beff;
+    margin-bottom: 8px;
+  }
+  .master-mnemonic .mm-breakdown {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.9;
+  }
+  .mm-letter {
+    color: var(--accent2);
+    font-weight: 600;
+    font-family: 'DM Mono', monospace;
+  }
+
+  /* Q&A CARDS */
+  .qa-grid {
+    display: grid;
+    gap: 16px;
+  }
+  .qa-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+    transition: border-color 0.2s;
+  }
+  .qa-card:hover { border-color: var(--accent); }
+  .qa-top {
+    padding: 16px 20px;
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+  }
+  .q-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--accent);
+    background: rgba(124,106,247,0.1);
+    border: 1px solid rgba(124,106,247,0.25);
+    padding: 2px 8px;
+    border-radius: 4px;
+    white-space: nowrap;
+    margin-top: 2px;
+  }
+  .q-text { font-weight: 500; color: var(--text); font-size: 14px; }
+  .qa-bottom {
+    border-top: 1px solid var(--border);
+    padding: 12px 20px;
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    background: var(--answer-bg);
+    border-left: 3px solid var(--answer-border);
+  }
+  .ans-badge {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    color: var(--accent3);
+    background: rgba(79,216,176,0.1);
+    border: 1px solid rgba(79,216,176,0.3);
+    padding: 2px 8px;
+    border-radius: 4px;
+    white-space: nowrap;
+    margin-top: 2px;
+  }
+  .ans-text { font-size: 14px; font-weight: 500; color: #9efde0; }
+  .ans-note { font-size: 12px; color: var(--muted); margin-top: 4px; }
+
+  /* KEY CONCEPTS BOX */
+  .concept-box {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 20px 24px;
+    margin-bottom: 20px;
+  }
+  .concept-box h3 {
+    font-size: 13px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--accent2);
+    margin-bottom: 14px;
+    font-family: 'DM Mono', monospace;
+  }
+  .concept-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 10px;
+  }
+  .concept-item {
+    background: rgba(247,162,106,0.06);
+    border: 1px solid rgba(247,162,106,0.2);
+    border-radius: 6px;
+    padding: 10px 14px;
+  }
+  .concept-item .ci-label { font-size: 11px; color: var(--accent2); font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; }
+  .concept-item .ci-val { font-size: 13px; color: var(--text); margin-top: 2px; }
+
+  /* TRICK BOX */
+  .trick-box {
+    background: #1a1020;
+    border: 1px solid rgba(247,106,138,0.4);
+    border-left: 4px solid var(--accent4);
+    border-radius: 8px;
+    padding: 14px 18px;
+    margin-bottom: 16px;
+    font-size: 13px;
+  }
+  .trick-box .tb-label { font-size: 10px; color: var(--accent4); letter-spacing: 2px; text-transform: uppercase; font-family: 'DM Mono', monospace; margin-bottom: 6px; }
+
+  /* DIVIDER */
+  .week-divider { height: 1px; background: linear-gradient(90deg, transparent, var(--accent), transparent); margin: 48px 0; opacity: 0.3; }
+
+  /* FOOTER */
+  .footer {
+    text-align: center;
+    padding: 32px 20px;
+    color: var(--muted);
+    font-size: 13px;
+    border-top: 1px solid var(--border);
+  }
+
+  /* SUMMARY TABLE */
+  .summary-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 12px;
+    font-size: 13px;
+  }
+  .summary-table th {
+    background: rgba(124,106,247,0.1);
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-size: 11px;
+    padding: 10px 14px;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+  }
+  .summary-table td {
+    padding: 10px 14px;
+    border-bottom: 1px solid rgba(42,47,80,0.5);
+    vertical-align: top;
+  }
+  .summary-table tr:hover td { background: var(--surface2); }
+  .tag {
+    display: inline-block;
+    background: rgba(79,216,176,0.1);
+    border: 1px solid rgba(79,216,176,0.25);
+    color: var(--accent3);
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 11px;
+    font-family: 'DM Mono', monospace;
+  }
+
+  @media (max-width: 600px) {
+    .hero { padding: 40px 20px 36px; }
+    .hero-stats { gap: 20px; }
+    .concept-grid { grid-template-columns: 1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-badge">NPTEL 2026 · Exam Prep</div>
+  <h1>Emotional Intelligence</h1>
+  <p>Complete notes with mnemonics for all 8 weeks + Week 0 · Based on official NPTEL assignment PDFs</p>
+  <div class="hero-stats">
+    <div class="stat"><div class="stat-num">9</div><div class="stat-label">Weeks Covered</div></div>
+    <div class="stat"><div class="stat-num">135</div><div class="stat-label">Q&A Answers</div></div>
+    <div class="stat"><div class="stat-num">30+</div><div class="stat-label">Mnemonics</div></div>
+    <div class="stat"><div class="stat-num">40</div><div class="stat-label">Lectures Spanned</div></div>
+  </div>
+</div>
+
+<nav class="nav">
+  <a href="#week0">Week 0</a>
+  <a href="#week1">Week 1</a>
+  <a href="#week2">Week 2</a>
+  <a href="#week3">Week 3</a>
+  <a href="#week4">Week 4</a>
+  <a href="#week5">Week 5</a>
+  <a href="#week6">Week 6</a>
+  <a href="#week7">Week 7</a>
+  <a href="#week8">Week 8</a>
+  <a href="#quickref">Quick Ref</a>
+  <a href="#learn" style="color:#4fd8b0;font-weight:600;">⚡ Practice Quiz</a>
+</nav>
+
+<div class="container">
+
+<!-- ═══════════ WEEK 0 ═══════════ -->
+<section id="week0" class="week-section">
+  <div class="week-header">
+    <span class="week-num">Week 00</span>
+    <span class="week-title">Foundations — Introduction</span>
+  </div>
+
+  <div class="master-mnemonic">
+    <div class="mm-label">🧠 Week 0 Master Mnemonic</div>
+    <div class="mm-phrase">"JENNY Earns Wisdom — Measure It!"</div>
+    <div class="mm-breakdown">
+      <span class="mm-letter">J</span>oy/pleasure/happiness = positive emotions ✓ &nbsp;|&nbsp;
+      <span class="mm-letter">E</span>motions are NOT harmful &nbsp;|&nbsp;
+      <span class="mm-letter">N</span>ot the same — EQ ≠ IQ &nbsp;|&nbsp;
+      <span class="mm-letter">N</span>ot money = key to happiness &nbsp;|&nbsp;
+      <span class="mm-letter">Y</span>es, we CAN measure EI &nbsp;|&nbsp;
+      <span class="mm-letter">E</span>I = key to business success &nbsp;|&nbsp;
+      <span class="mm-letter">W</span>isdom = excellence &nbsp;|&nbsp;
+      <span class="mm-letter">M</span>eaning of intelligence varies by culture
+    </div>
+  </div>
+
+  <div class="qa-grid">
+    <div class="qa-card">
+      <div class="qa-top"><span class="q-num">Q1</span><span class="q-text">Anxiety is a negative emotion.</span></div>
+      <div class="qa-bottom"><span class="ans-badge">TRUE</span><span class="ans-text">Yes — Anxiety is classified as a negative emotion. <span class="ans-note">Joy, pleasure, happiness = positive. Anxiety, fear, sadness = negative.</span></span></div>
+    </div>
+    <div class="qa-card">
+      <div class="qa-top"><span class="q-num">Q2</span><span class="q-text">Joy, pleasure, and happiness are positive emotions.</span></div>
+      <div class="qa-bottom"><span class="ans-badge">TRUE</span><span class="ans-text">All three are positive emotions.</span></div>
+    </div>
+    <div class="qa-card">
+      <div class="qa-top"><span class="q-num">Q3</span><span class="q-text">EI has emerged as an important concept of positive psychology.</span></div>
+      <div class="qa-bottom"><span class="ans-badge">TRUE</span><span class="ans-text">EI is a core pillar of positive psychology. (Lecture 1)</span></div>
+    </div>
+    <div class="qa-card">
+      <div class="qa-top"><span class="q-num">Q4</span><span class="q-text">The meaning of intelligence may vary from culture to culture.</span></div>
+      <div class="qa-bottom"><span class="ans-badge">TRUE</span><span class="ans-text">Intelligence is culturally defined. (Lecture 2)</span></div>
+    </div>
+    <div class="qa-card">
+      <div class="qa-top"><span class="q-num">Q5</span><span class="q-text">Money is very important for happiness.</span></div>
+      <div class="qa-bottom"><span class="ans-badge">FALSE</span><span class="ans-text">Money is NOT the key to happiness per Lecture 30.</span></div>
+    </div>
+    <div class="qa-card">
+      <div class="qa-top"><span class="q-num">Q6</span><span class="q-text">Emotions are harmful for mind and body.</span></div>
+      <div class="qa-bottom"><span class="ans-badge">FALSE</span><span class="ans-text">Emotions are NOT harmful — they are adaptive. (Lecture 9)</span></div>
+    </div>
+    <div class="qa-card">
+      <div class="qa-top"><span class="q-num">Q7</span><span class="q-text">We cannot measure emotional intelligence.</span></div>
+      <div class="qa-bottom"><span class="ans-badge">FALSE</span><span class="ans-text">EI CAN be measured via tools like MSCEIT, EQ-i etc. (Lecture 13)</span></div>
+    </div>
+    <div class="qa-card">
+      <div class="qa-top"><span class="q-num">Q8</span><span class="q-text">EQ and IQ are the same.</span></div>
+      <div class="qa-bottom"><span class="ans-badge">FALSE</span><span class="ans-text">EQ ≠ IQ. They are different constructs. (Lecture 17)</span></div>
+    </div>
+    <div class="qa-card">
+      <div class="qa-top"><span class="q-num">Q9</span><span class="q-text">Wisdom is nothing but the achievement of excellence.</span></div>
+      <div class="qa-bottom"><span class="ans-badge">TRUE</span><span class="ans-text">Wisdom = achievement of excellence. (Lecture 4)</span></div>
+    </div>
+    <div class="qa-card">
+      <div class="qa-top"><span class="q-num">Q10</span><span class="q-text">EI is the key to success in the business world.</span></div>
+      <div class="qa-bottom"><span class="ans-badge">TRUE</span><span class="ans-text">EI is the key to business/corporate success. (Lecture 26)</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="week-divider"></div>
+
+<!-- ═══════════ WEEK 1 ═══════════ -->
+<section id="week1" class="week-section">
+  <div class="week-header">
+    <span class="week-num">Week 01</span>
+    <span class="week-title">Theories of Emotion, Intelligence & Wisdom</span>
+  </div>
+
+  <div class="master-mnemonic">
+    <div class="mm-label">🧠 Week 1 Master Mnemonic</div>
+    <div class="mm-phrase">"James Can't Sleep — Coding Doesn't Work"</div>
+    <div class="mm-breakdown">
+      Theories of Emotion = <span class="mm-letter">J</span>ames-Lange, <span class="mm-letter">C</span>annon-Bard, <span class="mm-letter">S</span>chachter-Singer — <span class="mm-letter">C</span>oding is NOT one. <br>
+      <span class="mm-letter">W</span>illiam Stern → <span class="mm-letter">IQ</span> (not EQ!) &nbsp;|&nbsp; Sternberg → <span class="mm-letter">Tri</span>archic (3-process) &nbsp;|&nbsp; <span class="mm-letter">D</span>aniel Goleman → popularized EI &nbsp;|&nbsp; <span class="mm-letter">W</span>isdom = care, concern, commitment + sacrifice = highest level
+    </div>
+  </div>
+
+  <div class="concept-box">
+    <h3>📌 Key People & Concepts</h3>
+    <div class="concept-grid">
+      <div class="concept-item"><div class="ci-label">William Stern</div><div class="ci-val">Gave concept of IQ (not EQ)</div></div>
+      <div class="concept-item"><div class="ci-label">Daniel Goleman</div><div class="ci-val">Popularized EI in mainstream society</div></div>
+      <div class="concept-item"><div class="ci-label">Robert Sternberg</div><div class="ci-val">Triarchic Process Model (3 parts)</div></div>
+      <div class="concept-item"><div class="ci-label">CAS full form</div><div class="ci-val">Cognitive Assessment System — S = System</div></div>
+      <div class="concept-item"><div class="ci-label">Wisdom</div><div class="ci-val">Care, concern, commitment + Sacrifice = highest level</div></div>
+      <div class="concept-item"><div class="ci-label">Baltes & Staudinger</div><div class="ci-val">4 characteristics of wisdom — 1993</div></div>
+    </div>
+  </div>
+
+  <div class="trick-box">
+    <div class="tb-label">⚡ Trick to remember</div>
+    "Pragmatic intelligence" → FALSE for processing (Q6). Processing is <strong>contextual</strong> intelligence in Sternberg's model, not pragmatic. Pragmatic = wisdom/experience-based.
+  </div>
+
+  <div class="qa-grid">
+    <div class="qa-card">
+      <div class="qa-top"><span class="q-num">Q1</span><span class="q-text">Which is NOT a theory of emotion?</span></div>
+      <div class="qa-bottom"><span class="ans-badge">D</span><span class="ans-text">Coding Theory — NOT a theory of emotion. (James-Lange, Cannon-Bard, Schachter-Singer are real theories)</span></div>
+    </div>
+    <div class="qa-card">
+      <div class="qa-top"><span class="q-num">Q2</span><span class="q-text">Wisdom deals with important/difficult matters of life and human condition.</span></div>
+      <div class="qa-bottom"><span class="ans-badge">TRUE</span><span class="ans-text">Wisdom addresses profound life matters. (Lecture 4)</span></div>
+    </div>
+    <div class="qa-card">
+      <div class="qa-top"><span class="q-num">Q3</span><span class="q-text">William Stern gave the concept of ___?</span></div>
+      <div class="qa-bottom"><span class="ans-badge">C — IQ</span><span class="ans-text">Stern coined IQ. NOT EQ. (Lecture 2)</span></div>
+    </div>
+    <div class="qa-card">
+      <div class="qa-top"><span class="q-num">Q4</span><span class="q-text">In CAS, "S" stands for?</span></div>
+      <div class="qa-bottom"><span class="ans-badge">B — System</span><span class="ans-text">CAS = Cognitive Assessment System. (Lecture 2)</span></div>
+    </div>
+    <div class="qa-card">
+      <div class="qa-top"><span class="q-num">Q5</span><span class="q-text">Robert Sternberg gave the _____ process model?</span></div>
+      <div class="qa-bottom"><span class="ans-badge">A — Triarchic</span><span class="ans-text">Triarchic = 3-part model (Componential, Experiential, Contextual). (Lecture 3)</span></div>
+    </div>
+    <div class="qa-card">
+      <div class="qa-top"><span class="q-num">Q6</span><span class="q-text">Processing is pragmatic intelligence.</span></div>
+      <div class="qa-bottom"><span class="ans-badge">FALSE</span><span class="ans-text">Processing is contextual, not pragmatic. (Lecture 3)</span></div>
+    </div>
+    <div class="qa-card">
+      <div class="qa-top"><span class="q-num">Q7</span><span class="q-text">Wisdom is expressed in terms of care, concern and commitment.</span></div>
+      <div class="qa-bottom"><span class="ans-badge">TRUE</span><span class="ans-text">The 3 C's of Wisdom: Care, Concern, Commitment. (Lecture 4)</span></div>
+    </div>
+    <div class="qa-card">
+      <div class="qa-top"><span class="q-num">Q8</span><span class="q-text">"Arithmetic facts" is an example of?</span></div>
+      <div class="qa-bottom"><span class="ans-badge">A — Crystallized Intelligence</span><span class="ans-text">Learned/factual knowledge = Crystallized. Fluid = thinking on the spot. (Lecture 5)</span></div>
+    </div>
+    <div class="qa-card">
+      <div class="qa-top"><span class="q-num">Q9</span><span class="q-text">The ability to think on the spot and solve novel problems is Crystallized Intelligence.</span></div>
+      <div class="qa-bottom"><span class="ans-badge">FALSE</span><span class="ans-text">That is FLUID intelligence! Crystallized = stored knowledge. (Lecture 5)</span></div>
+    </div>
+    <div class="qa-card">
+      <div class="qa-top"><span class="q-num">Q10</span><span class="q-text">Baltes and Staudinger described the 4 characteristics of wisdom in?</span></div>
+      <div class="qa-bottom"><span class="ans-badge">C — 1993</span><span class="ans-text">1993. (Lecture 4)</span></div>
+    </div>
+    <div class="qa-card">
+      <div class="qa-top"><span class="q-num">Q11</span><span class="q-text">_____ intelligence is the factual knowledge about the world.</span></div>
+      <div class="qa-bottom"><span class="ans-badge">A — Crystallized</span><span class="ans-text">Factual/stored knowledge = Crystallized Intelligence. (Lecture 5)</span></div>
+    </div>
+    <div class="qa-card">
+      <div class="qa-top"><span class="q-num">Q12</span><span class="q-text">We can practice creativity to reach wisdom.</span></div>
+      <div class="qa-bottom"><span class="ans-badge">TRUE</span><span class="ans-text">Creativity is a pathway to wisdom. (Lecture 4)</span></div>
+    </div>
+    <div class="qa-card">
+      <div class="qa-top"><span class="q-num">Q13</span><span class="q-text">Sacrifice is the highest level of ____?</span></div>
+      <div class="qa-bottom"><span class="ans-badge">A — Wisdom</span><span class="ans-text">Sacrifice = highest manifestation of wisdom. (Lecture 4)</span></div>
+    </div>
+    <div class="qa-card">
+      <div class="qa-top"><span class="q-num">Q14</span><span class="q-text">EI was popularized in mainstream society by?</span></div>
+      <div class="qa-bottom"><span class="ans-badge">C — Daniel Goleman</span><span class="ans-text">Goleman's 1995 book brought EI to mainstream. (Lecture 1)</span></div>
+    </div>
+    <div class="qa-card">
+      <div class="qa-top"><span class="q-num">Q15</span><span class="q-text">_____ specialized in measuring psychological characteristics for intelligence and personality.</span></div>
+      <div class="qa-bottom"><span class="ans-badge">A — Psychometricians</span><span class="ans-text">Psychometricians = experts in psychological measurement. (Lecture 5)</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="week-divider"></div>
+
+<!-- ═══════════ WEEK 2 ═══════════ -->
+<section id="week2" class="week-section">
+  <div class="week-header">
+    <span class="week-num">Week 02</span>
+    <span class="week-title">Intelligence Tests, Reliability, Validity & EI Models</span>
+  </div>
+
+  <div class="master-mnemonic">
+    <div class="mm-label">🧠 Week 2 Master Mnemonic</div>
+    <div class="mm-phrase">"Real Nurses Never Argue, CAS Boils Water"</div>
+    <div class="mm-breakdown">
+      <span class="mm-letter">R</span>eliability = stability of test scores &nbsp;|&nbsp;
+      <span class="mm-letter">N</span>orm = standard score for comparison &nbsp;|&nbsp;
+      <span class="mm-letter">N</span>OT valid ≠ reliable (a reliable test is NOT necessarily valid) &nbsp;|&nbsp;
+      <span class="mm-letter">A</span>ge-graded = Stanford-Binet &nbsp;|&nbsp;
+      <span class="mm-letter">C</span>AS developed by DAS & Naglieri &nbsp;|&nbsp;
+      <span class="mm-letter">B</span>inet & Simon = first intelligence test &nbsp;|&nbsp;
+      <span class="mm-letter">W</span>ISC III NOT for infants &nbsp;|&nbsp;
+      Mayer & Salovey EI = <span class="mm-letter">4</span> components
+    </div>
+  </div>
+
+  <div class="concept-box">
+    <h3>📌 EI Measurement Tools</h3>
+    <div class="concept-grid">
+      <div class="concept-item"><div class="ci-label">EQI (Bar-On)</div><div class="ci-val">FIRST measure of EI</div></div>
+      <div class="concept-item"><div class="ci-label">Mayer & Salovey EI</div><div class="ci-val">4 major components</div></div>
+      <div class="concept-item"><div class="ci-label">Interpersonal Intelligence</div><div class="ci-val">Noticing moods/motivations of OTHERS</div></div>
+      <div class="concept-item"><div class="ci-label">Stanford-Binet</div><div class="ci-val">Age-graded items</div></div>
+      <div class="concept-item"><div class="ci-label">Luria's 3rd Unit</div><div class="ci-val">Planning (not attention/processing)</div></div>
+      <div class="concept-item"><div class="ci-label">Culture-fair test</div><div class="ci-val">Minimal language, no specific facts</div></div>
+    </div>
+  </div>
+
+  <div class="trick-box">
+    <div class="tb-label">⚡ Classic Trap</div>
+    "A test may be called reliable if it measures what it is intended to measure" → FALSE! That is the definition of <strong>VALIDITY</strong>, not reliability. Reliability = consistency/stability of scores.
+  </div>
+
+  <div class="qa-grid">
+    <div class="qa-card">
+      <div class="qa-top"><span class="q-num">Q1</span><span class="q-text">_____ refers to the stability of test score.</span></div>
+      <div class="qa-bottom"><span class="ans-badge">A — Reliability</span><span class="ans-text">Reliability = how stable/consistent scores are across time. (Lecture 7)</span></div>
+    </div>
+    <div class="qa-card">
+      <div class="qa-top"><span class="q-num">Q2</span><span class="q-text">_____ is a standard score for comparing individual scores.</span></div>
+      <div class="qa-bottom"><span class="ans-badge">C — Norm</span><span class="ans-text">Norms allow comparison against a reference group. (Lecture 8)</span></div>
+    </div>
+    <div class="qa-card">
+      <div class="qa-top"><span class="q-num">Q3</span><span class="q-text">_____ is known as the first measure of EI.</span></div>
+      <div class="qa-bottom"><span class="ans-badge">B — EQI</span><span class="ans-text">Bar-On's EQI was the FIRST EI measure. (Lecture 10)</span></div>
+    </div>
+    <div class="qa-card">
+      <div class="qa-top"><span class="q-num">Q4</span><span class="q-text">_____ is the ability to identify and understand interrelationship between emotions, thoughts and behaviour.</span></div>
+      <div class="qa-bottom"><span class="ans-badge">A — Emotional Understanding</span><span class="ans-text">Emotional Understanding = grasping links between emotion-thought-behavior. (Lecture 10)</span></div>
+    </div>
+    <div class="qa-card">
+      <div class="qa-top"><span class="q-num">Q5</span><span class="q-text">_____ is the ability to experience and express emotions appropriately.</span></div>
+      <div class="qa-bottom"><span class="ans-badge">D — Emotional Intelligence</span><span class="ans-text">EI definition per Lecture 10.</span></div>
+    </div>
+    <div class="qa-card">
+      <div class="qa-top"><span class="q-num">Q6</span><span class="q-text">Successive processing = integrating stimuli in specific serial order.</span></div>
+      <div class="qa-bottom"><span class="ans-badge">TRUE</span><span class="ans-text">Successive = sequential/serial processing. (Lecture 6)</span></div>
+    </div>
+    <div class="qa-card">
+      <div class="qa-top"><span class="q-num">Q7</span><span class="q-text">CAS test is developed by?</span></div>
+      <div class="qa-bottom"><span class="ans-badge">A — DAS and Naglieri</span><span class="ans-text">Das & Naglieri developed the CAS. (Lecture 6)</span></div>
+    </div>
+    <div class="qa-card">
+      <div class="qa-top"><span class="q-num">Q8</span><span class="q-text">Culture fair test makes minimal use of language and no specific facts.</span></div>
+      <div class="qa-bottom"><span class="ans-badge">TRUE</span><span class="ans-text">Culture-fair/reduced tests reduce cultural bias. (Lecture 8)</span></div>
+    </div>
+    <div class="qa-card">
+      <div class="qa-top"><span class="q-num">Q9</span><span class="q-text">According to Luria, the 3rd functional unit of brain is responsible for?</span></div>
+      <div class="qa-bottom"><span class="ans-badge">A — Planning</span><span class="ans-text">Luria: Unit 1=Attention, Unit 2=Processing, Unit 3=Planning. (Lecture 6)</span></div>
+    </div>
+    <div class="qa-card">
+      <div class="qa-top"><span class="q-num">Q10</span><span class="q-text">WISC III can be used to assess infant intelligence.</span></div>
+      <div class="qa-bottom"><span class="ans-badge">FALSE</span><span class="ans-text">WISC III is for children (6-16 yrs), NOT infants. (Lecture 7)</span></div>
+    </div>
+    <div class="qa-card">
+      <div class="qa-top"><span class="q-num">Q11</span><span class="q-text">A test may be called reliable if it measures what it is intended to measure.</span></div>
+      <div class="qa-bottom"><span class="ans-badge">FALSE</span><span class="ans-text">That's VALIDITY, not reliability! Reliability = consistency. (Lecture 7)</span></div>
+    </div>
+    <div class="qa-card">
+      <div class="qa-top"><span class="q-num">Q12</span><span class="q-text">Mayer and Salovey defined EI in terms of _____ major components.</span></div>
+      <div class="qa-bottom"><span class="ans-badge">D — Four</span><span class="ans-text">Mayer & Salovey's 4-branch model of EI. (Lecture 10)</span></div>
+    </div>
+    <div class="qa-card">
+      <div class="qa-top"><span class="q-num">Q13</span><span class="q-text">Stanford-Binet's Test is a set of _____ items.</span></div>
+      <div class="qa-bottom"><span class="ans-badge">C — Age-graded</span><span class="ans-text">Items organized by age level. (Lecture 7)</span></div>
+    </div>
+    <div class="qa-card">
+      <div class="qa-top"><span class="q-num">Q14</span><span class="q-text">_____ intelligence = ability to notice moods, motivations, intentions of others.</span></div>
+      <div class="qa-bottom"><span class="ans-badge">C — Interpersonal</span><span class="ans-text">Interpersonal = understanding OTHERS. Intrapersonal = understanding SELF. (Lecture 6)</span></div>
+    </div>
+    <div class="qa-card">
+      <div class="qa-top"><span class="q-num">Q15</span><span class="q-text">Binet and Simon created the first intelligence test.</span></div>
+      <div class="qa-bottom"><span class="ans-badge">TRUE</span><span class="ans-text">Binet-Simon scale (1905) = first intelligence test. (Lecture 7)</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="week-divider"></div>
+
+<!-- ═══════════ WEEK 3 ═══════════ -->
+<section id="week3" class="week-section">
+  <div class="week-header">
+    <span class="week-num">Week 03</span>
+    <span class="week-title">High/Low EI, Measurement Tools & EI Scales</span>
+  </div>
+
+  <div class="master-mnemonic">
+    <div class="mm-label">🧠 Week 3 Master Mnemonic</div>
+    <div class="mm-phrase">"High EI People Are Positive Realists — Bar Checks Everything"</div>
+    <div class="mm-breakdown">
+      <span class="mm-letter">H</span>igh EI = makes friends easily, makes positive emotions last &nbsp;|&nbsp;
+      <span class="mm-letter">P</span>rojective test = subjective &nbsp;|&nbsp;
+      <span class="mm-letter">R</span>ealistic goals = HIGH EI person trait (NOT low EI) &nbsp;|&nbsp;
+      <span class="mm-letter">B</span>ar-On = Reality testing, EQ-i based on Bar-On model &nbsp;|&nbsp;
+      <span class="mm-letter">C</span>orporate: IQ gets you Hired, EQ makes you star &nbsp;|&nbsp;
+      <span class="mm-letter">E</span>I Scale = R.K. Pradhan 2006
+    </div>
+  </div>
+
+  <div class="concept-box">
+    <h3>📌 Key Distinctions: Tests</h3>
+    <div class="concept-grid">
+      <div class="concept-item"><div class="ci-label">Projective Test (TAT)</div><div class="ci-val">Subjective, more time, costly</div></div>
+      <div class="concept-item"><div class="ci-label">Psychometric Test</div><div class="ci-val">Objective, scientific, cost-effective, less time</div></div>
+      <div class="concept-item"><div class="ci-label">EQ-i</div><div class="ci-val">Based on Bar-On's Model</div></div>
+      <div class="concept-item"><div class="ci-label">IRI</div><div class="ci-val">Interpersonal Reactivity Index</div></div>
+      <div class="concept-item"><div class="ci-label">SRT</div><div class="ci-val">NOT a Psychometric test (it's projective)</div></div>
+      <div class="concept-item"><div class="ci-label">EI Scale</div><div class="ci-val">R.K. Pradhan — 2006</div></div>
+    </div>
+  </div>
+
+  <div class="trick-box">
+    <div class="tb-label">⚡ Trap Question Alert</div>
+    "Realistic goals" is a characteristic of <strong>HIGH EI</strong> person. Low EI = blind ambition, relentless striving, need to seem perfect. Don't confuse them!
+  </div>
+
+  <div class="qa-grid">
+    <div class="qa-card">
+      <div class="qa-top"><span class="q-num">Q1</span><span class="q-text">Which is NOT a characteristic of a person with low EI?</span></div>
+      <div class="qa-bottom"><span class="ans-badge">B — Realistic Goals</span><span class="ans-text">Low EI = blind ambition, relentless striving, need to seem perfect. Realistic goals = HIGH EI. (Lecture 11)</span></div>
+    </div>
+    <div class="qa-card">
+      <div class="qa-top"><span class="q-num">Q2</span><span class="q-text">Person with _____ EI can easily make acquaintances and friends.</span></div>
+      <div class="qa-bottom"><span class="ans-badge">B — High</span><span class="ans-text">High EI = strong social skills = easy friendships. (Lecture 12)</span></div>
+    </div>
+    <div class="qa-card">
+      <div class="qa-top"><span class="q-num">Q3</span><span class="q-text">_____ is more scientific in nature.</span></div>
+      <div class="qa-bottom"><span class="ans-badge">B — Psychometric Test</span><span class="ans-text">Psychometric = standardized, objective, scientific. (Lecture 13)</span></div>
+    </div>
+    <div class="qa-card">
+      <div class="qa-top"><span class="q-num">Q4</span><span class="q-text">Reality testing is associated with Bar-On Theory.</span></div>
+      <div class="qa-bottom"><span class="ans-badge">TRUE</span><span class="ans-text">Reality testing is a key component of Bar-On's model. (Lecture 12)</span></div>
+    </div>
+    <div class="qa-card">
+      <div class="qa-top"><span class="q-num">Q5</span><span class="q-text">Projective test is ___?</span></div>
+      <div class="qa-bottom"><span class="ans-badge">A — Subjective</span><span class="ans-text">Projective tests are subjective (open to interpretation). (Lecture 13)</span></div>
+    </div>
+    <div class="qa-card">
+      <div class="qa-top"><span class="q-num">Q6</span><span class="q-text">Person with high EI knows how to make _____ emotions last.</span></div>
+      <div class="qa-bottom"><span class="ans-badge">A — Positive</span><span class="ans-text">High EI = extends positive emotional states. (Lecture 12)</span></div>
+    </div>
+    <div class="qa-card">
+      <div class="qa-top"><span class="q-num">Q7</span><span class="q-text">A little anxiety helps focus; too much can paralyze.</span></div>
+      <div class="qa-bottom"><span class="ans-badge">TRUE</span><span class="ans-text">Yerkes-Dodson principle — moderate anxiety = optimal performance. (Lecture 11)</span></div>
+    </div>
+    <div class="qa-card">
+      <div class="qa-top"><span class="q-num">Q8</span><span class="q-text">_____ takes less time and is cost effective.</span></div>
+      <div class="qa-bottom"><span class="ans-badge">B — Psychometric test</span><span class="ans-text">Quick, standardized, affordable. (Lecture 13)</span></div>
+    </div>
+    <div class="qa-card">
+      <div class="qa-top"><span class="q-num">Q9</span><span class="q-text">"TAT" is a ___?</span></div>
+      <div class="qa-bottom"><span class="ans-badge">C — Projective Test</span><span class="ans-text">Thematic Apperception Test = classic projective test. (Lecture 12)</span></div>
+    </div>
+    <div class="qa-card">
+      <div class="qa-top"><span class="q-num">Q10</span><span class="q-text">In corporate world IQ gets you ___?</span></div>
+      <div class="qa-bottom"><span class="ans-badge">A — Hired</span><span class="ans-text">"IQ gets you hired, EQ gets you promoted." (Lecture 11)</span></div>
+    </div>
+    <div class="qa-card">
+      <div class="qa-top"><span class="q-num">Q11</span><span class="q-text">"EQ-i" is based on?</span></div>
+      <div class="qa-bottom"><span class="ans-badge">C — Bar-On's Model</span><span class="ans-text">EQ-i = Reuven Bar-On's model. (Lecture 13)</span></div>
+    </div>
+    <div class="qa-card">
+      <div class="qa-top"><span class="q-num">Q12</span><span class="q-text">"IRI" stands for?</span></div>
+      <div class="qa-bottom"><span class="ans-badge">C — Interpersonal Reactivity Index</span><span class="ans-text">IRI = empathy measure. Note: Reactivity (not Receptivity/Response). (Lecture 15)</span></div>
+    </div>
+    <div class="qa-card">
+      <div class="qa-top"><span class="q-num">Q13</span><span class="q-text">Emotional literacy helps develop sound emotional vocabulary.</span></div>
+      <div class="qa-bottom"><span class="ans-badge">TRUE</span><span class="ans-text">Emotional literacy = naming and understanding emotions. (Lecture 14)</span></div>
+    </div>
+    <div class="qa-card">
+      <div class="qa-top"><span class="q-num">Q14</span><span class="q-text">EI scale was developed by R.K.Pradhan in 2006.</span></div>
+      <div class="qa-bottom"><span class="ans-badge">TRUE</span><span class="ans-text">R.K. Pradhan's EI Scale — 2006. (Lecture 14)</span></div>
+    </div>
+    <div class="qa-card">
+      <div class="qa-top"><span class="q-num">Q15</span><span class="q-text">SRT is a Psychometric Test.</span></div>
+      <div class="qa-bottom"><span class="ans-badge">FALSE</span><span class="ans-text">SRT (Story Response Test) = projective, not psychometric. (Lecture 12)</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="week-divider"></div>
+
+<!-- ═══════════ WEEK 4 ═══════════ -->
+<section id="week4" class="week-section">
+  <div class="week-header">
+    <span class="week-num">Week 04</span>
+    <span class="week-title">AQ, Resilience, Creativity, Optimism & EQ vs IQ</span>
+  </div>
+
+  <div class="master-mnemonic">
+    <div class="mm-label">🧠 Week 4 Master Mnemonic</div>
+    <div class="mm-phrase">"80% Adversity Resilience Inspires Optimistic Creative Integrity"</div>
+    <div class="mm-breakdown">
+      <span class="mm-letter">80%</span> = EQ contribution to success &nbsp;|&nbsp;
+      <span class="mm-letter">A</span>Q = Adversity Quotient &nbsp;|&nbsp;
+      <span class="mm-letter">R</span>esilience = thriving on stress, recovering quickly &nbsp;|&nbsp;
+      <span class="mm-letter">I</span>ntuition = inner voice &nbsp;|&nbsp;
+      <span class="mm-letter">O</span>ptimism = hopefulness about brighter future &nbsp;|&nbsp;
+      <span class="mm-letter">C</span>reativity = ability to think something NEW &nbsp;|&nbsp;
+      <span class="mm-letter">C</span>onstructive Discontent = turning negative → positive &nbsp;|&nbsp;
+      <span class="mm-letter">I</span>ntegrity = openly, honestly, consistently &nbsp;|&nbsp;
+      EQ grows lifelong; IQ declines after a certain age
+    </div>
+  </div>
+
+  <div class="concept-box">
+    <h3>📌 Key Facts — Week 4</h3>
+    <div class="concept-grid">
+      <div class="concept-item"><div class="ci-label">AQ</div><div class="ci-val">Adversity Quotient</div></div>
+      <div class="concept-item"><div class="ci-label">EQ → Success</div><div class="ci-val">80% contribution to success</div></div>
+      <div class="concept-item"><div class="ci-label">Resilience</div><div class="ci-val">Thriving on stress + quick recovery</div></div>
+      <div class="concept-item"><div class="ci-label">Optimism</div><div class="ci-val">Hopefulness about future</div></div>
+      <div class="concept-item"><div class="ci-label">Intuition</div><div class="ci-val">Listening to inner voice</div></div>
+      <div class="concept-item"><div class="ci-label">Constructive Discontent</div><div class="ci-val">Turning negative → positive</div></div>
+      <div class="concept-item"><div class="ci-label">Positive outlook</div><div class="ci-val">Challenges = Opportunities</div></div>
+      <div class="concept-item"><div class="ci-label">IQ</div><div class="ci-val">Componential in nature</div></div>
+    </div>
+  </div>
+
+  <div class="qa-grid">
+    <div class="qa-card">
+      <div class="qa-top"><span class="q-num">Q1</span><span class="q-text">AQ stands for?</span></div>
+      <div class="qa-bottom"><span class="ans-badge">C — Adversity Quotient</span><span class="ans-text">AQ = how well one handles adversity. (Lecture 17)</span></div>
+    </div>
+    <div class="qa-card">
+      <div class="qa-top"><span class="q-num">Q2</span><span class="q-text">According to research, EQ contributes what % to a person's success?</span></div>
+      <div class="qa-bottom"><span class="ans-badge">D — 80%</span><span class="ans-text">EQ = 80% of success. IQ = only 20%. (Lecture 17)</span></div>
+    </div>
+    <div class="qa-card">
+      <div class="qa-top"><span class="q-num">Q3</span><span class="q-text">EI/EQ distinguishes the best from the rest.</span></div>
+      <div class="qa-bottom"><span class="ans-badge">TRUE</span><span class="ans-text">EI is the differentiating factor in top performers. (Lecture 17)</span></div>
+    </div>
+    <div class="qa-card">
+      <div class="qa-top"><span class="q-num">Q4</span><span class="q-text">Good resilience = dealing effectively with difficult situations.</span></div>
+      <div class="qa-bottom"><span class="ans-badge">TRUE</span><span class="ans-text">Resilience enables effective coping. (Lecture 16)</span></div>
+    </div>
+    <div class="qa-card">
+      <div class="qa-top"><span class="q-num">Q5</span><span class="q-text">Resilience refers to?</span></div>
+      <div class="qa-bottom"><span class="ans-badge">B</span><span class="ans-text">Thriving upon stress AND quickly recovering from adversity. NOT avoiding stress. (Lecture 16)</span></div>
+    </div>
+    <div class="qa-card">
+      <div class="qa-top"><span class="q-num">Q6</span><span class="q-text">Good number of people around during stress = interpersonal communication is ___?</span></div>
+      <div class="qa-bottom"><span class="ans-badge">D — Good</span><span class="ans-text">Social support = indicator of good interpersonal skills. (Lecture 18)</span></div>
+    </div>
+    <div class="qa-card">
+      <div class="qa-top"><span class="q-num">Q7</span><span class="q-text">Positive outlook people think challenges are ___?</span></div>
+      <div class="qa-bottom"><span class="ans-badge">B — Opportunities</span><span class="ans-text">Positive outlook = reframe challenges as growth opportunities. (Lecture 19)</span></div>
+    </div>
+    <div class="qa-card">
+      <div class="qa-top"><span class="q-num">Q8</span><span class="q-text">_____ means ability to think something new that never existed before.</span></div>
+      <div class="qa-bottom"><span class="ans-badge">C — Creativity</span><span class="ans-text">Creativity = generating novel ideas/solutions. (Lecture 18)</span></div>
+    </div>
+    <div class="qa-card">
+      <div class="qa-top"><span class="q-num">Q9</span><span class="q-text">People having _____ always have patience, composure, confidence to generate multiple solutions.</span></div>
+      <div class="qa-bottom"><span class="ans-badge">A — Positive Outlook</span><span class="ans-text">(Lecture 19)</span></div>
+    </div>
+    <div class="qa-card">
+      <div class="qa-top"><span class="q-num">Q10</span><span class="q-text">EQ develops continuously throughout life; IQ declines after a certain age.</span></div>
+      <div class="qa-bottom"><span class="ans-badge">TRUE</span><span class="ans-text">EQ is lifelong; IQ peaks and declines. (Lecture 17)</span></div>
+    </div>
+    <div class="qa-card">
+      <div class="qa-top"><span class="q-num">Q11</span><span class="q-text">Integrity means acting openly, honestly and consistently.</span></div>
+      <div class="qa-bottom"><span class="ans-badge">TRUE</span><span class="ans-text">The 3 pillars of integrity: Open + Honest + Consistent. (Lecture 20)</span></div>
+    </div>
+    <div class="qa-card">
+      <div class="qa-top"><span class="q-num">Q12</span><span class="q-text">_____ is the hopefulness that life will be brighter in the future.</span></div>
+      <div class="qa-bottom"><span class="ans-badge">A — Optimism</span><span class="ans-text">(Lecture 16)</span></div>
+    </div>
+    <div class="qa-card">
+      <div class="qa-top"><span class="q-num">Q13</span><span class="q-text">Listening to one's inner voice is known as ___?</span></div>
+      <div class="qa-bottom"><span class="ans-badge">A — Intuition</span><span class="ans-text">(Lecture 19)</span></div>
+    </div>
+    <div class="qa-card">
+      <div class="qa-top"><span class="q-num">Q14</span><span class="q-text">IQ is componential in nature.</span></div>
+      <div class="qa-bottom"><span class="ans-badge">TRUE</span><span class="ans-text">IQ = componential (Sternberg's framework). (Lecture 17)</span></div>
+    </div>
+    <div class="qa-card">
+      <div class="qa-top"><span class="q-num">Q15</span><span class="q-text">_____ is the ability to turn negative opinions/thoughts into positive ones.</span></div>
+      <div class="qa-bottom"><span class="ans-badge">C — Constructive Discontent</span><span class="ans-text">Constructive Discontent = positive reframing. (Lecture 18)</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="week-divider"></div>
+
+<!-- ═══════════ WEEK 5 ═══════════ -->
+<section id="week5" class="week-section">
+  <div class="week-header">
+    <span class="week-num">Week 05</span>
+    <span class="week-title">Empathy, Assessment, EI & Leadership</span>
+  </div>
+
+  <div class="master-mnemonic">
+    <div class="mm-label">🧠 Week 5 Master Mnemonic</div>
+    <div class="mm-phrase">"Sympathetic Responsible Learners Rub Bullseyes With Empathy"</div>
+    <div class="mm-breakdown">
+      <span class="mm-letter">S</span>ympathy = concern ONLY for others &nbsp;|&nbsp;
+      <span class="mm-letter">R</span>esponsible Learner = deep understanding of self & others &nbsp;|&nbsp;
+      <span class="mm-letter">L</span>eaders with EI = assimilate diverse ideas &nbsp;|&nbsp;
+      <span class="mm-letter">R</span>ubrics = measure student writing/presentations &nbsp;|&nbsp;
+      <span class="mm-letter">B</span>ar-On: Stress Management is a major component &nbsp;|&nbsp;
+      <span class="mm-letter">E</span>I → self-actualization connection (direct) &nbsp;|&nbsp;
+      EI is NON-cognitive abilities (EQ skills)
+    </div>
+  </div>
+
+  <div class="concept-box">
+    <h3>📌 Learner Types (Week 5)</h3>
+    <div class="concept-grid">
+      <div class="concept-item"><div class="ci-label">Responsible Learner</div><div class="ci-val">Deep self-understanding + respects complex identities/cultures of others</div></div>
+      <div class="concept-item"><div class="ci-label">Informed Learner</div><div class="ci-val">Understands human imagination, expression, cultures</div></div>
+      <div class="concept-item"><div class="ci-label">Empowered Learner</div><div class="ci-val">Takes ownership of learning</div></div>
+    </div>
+  </div>
+
+  <div class="qa-grid">
+    <div class="qa-card">
+      <div class="qa-top"><span class="q-num">Q1</span><span class="q-text">_____ is displaying only concerns about others.</span></div>
+      <div class="qa-bottom"><span class="ans-badge">B — Sympathy</span><span class="ans-text">Sympathy = concern for others (not sharing their feeling). Empathy = feeling WITH them. (Lecture 23)</span></div>
+    </div>
+    <div class="qa-card">
+      <div class="qa-top"><span class="q-num">Q2</span><span class="q-text">Quantitative = number-based; Qualitative = ___?</span></div>
+      <div class="qa-bottom"><span class="ans-badge">A — Words, art forms</span><span class="ans-text">(Lecture 24)</span></div>
+    </div>
+    <div class="qa-card">
+      <div class="qa-top"><span class="q-num">Q3</span><span class="q-text">_____ learner has deep understanding of oneself and respects complex identities/cultures.</span></div>
+      <div class="qa-bottom"><span class="ans-badge">D — Responsible</span><span class="ans-text">(Lecture 23)</span></div>
+    </div>
+    <div class="qa-card">
+      <div class="qa-top"><span class="q-num">Q4</span><span class="q-text">Deficient emotional skills may be the reason more than half of marriages end in divorce.</span></div>
+      <div class="qa-bottom"><span class="ans-badge">TRUE</span><span class="ans-text">(Lecture 25)</span></div>
+    </div>
+    <div class="qa-card">
+      <div class="qa-top"><span class="q-num">Q5</span><span class="q-text">EBI First Year Initiative is?</span></div>
+      <div class="qa-bottom"><span class="ans-badge">A — Quantitative Assessment</span><span class="ans-text">(Lecture 24)</span></div>
+    </div>
+    <div class="qa-card">
+      <div class="qa-top"><span class="q-num">Q6</span><span class="q-text">Who understands human imagination, expression, and products of many cultures?</span></div>
+      <div class="qa-bottom"><span class="ans-badge">B — Informed Learner</span><span class="ans-text">(Lecture 23)</span></div>
+    </div>
+    <div class="qa-card">
+      <div class="qa-top"><span class="q-num">Q7</span><span class="q-text">Major component of Bar-On's Theory of EI?</span></div>
+      <div class="qa-bottom"><span class="ans-badge">D — Stress Management</span><span class="ans-text">Bar-On's 5 components: Intrapersonal, Interpersonal, Adaptability, Stress Management, General Mood. (Lecture 25)</span></div>
+    </div>
+    <div class="qa-card">
+      <div class="qa-top"><span class="q-num">Q8</span><span class="q-text">Direct association between EI and self-actualization need.</span></div>
+      <div class="qa-bottom"><span class="ans-badge">TRUE</span><span class="ans-text">(Lecture 23)</span></div>
+    </div>
+    <div class="qa-card">
+      <div class="qa-top"><span class="q-num">Q9</span><span class="q-text">"Social Responsibility" comes under _____ in EQ-i.</span></div>
+      <div class="qa-bottom"><span class="ans-badge">C — Interpersonal Scales</span><span class="ans-text">Social responsibility = part of interpersonal domain. (Lecture 24)</span></div>
+    </div>
+    <div class="qa-card">
+      <div class="qa-top"><span class="q-num">Q10</span><span class="q-text">_____ measures student writing/presentations by self, peers, and others.</span></div>
+      <div class="qa-bottom"><span class="ans-badge">D — Rubrics</span><span class="ans-text">(Lecture 24)</span></div>
+    </div>
+    <div class="qa-card">
+      <div class="qa-top"><span class="q-num">Q11</span><span class="q-text">EI is positively related to neuroticism.</span></div>
+      <div class="qa-bottom"><span class="ans-badge">FALSE</span><span class="ans-text">EI is NEGATIVELY related to neuroticism. (Lecture 25)</span></div>
+    </div>
+    <div class="qa-card">
+      <div class="qa-top"><span class="q-num">Q12</span><span class="q-text">_____ leader always assimilates diverse ideas.</span></div>
+      <div class="qa-bottom"><span class="ans-badge">B — Emotionally Intelligent</span><span class="ans-text">(Lecture 23)</span></div>
+    </div>
+    <div class="qa-card">
+      <div class="qa-top"><span class="q-num">Q13</span><span class="q-text">EI creates awareness about displaying _____ towards others.</span></div>
+      <div class="qa-bottom"><span class="ans-badge">C — Empathy</span><span class="ans-text">(Lecture 22)</span></div>
+    </div>
+    <div class="qa-card">
+      <div class="qa-top"><span class="q-num">Q14</span><span class="q-text">EI leaders transform negative situations by understanding _____ needs.</span></div>
+      <div class="qa-bottom"><span class="ans-badge">D — Emotional</span><span class="ans-text">(Lecture 22)</span></div>
+    </div>
+    <div class="qa-card">
+      <div class="qa-top"><span class="q-num">Q15</span><span class="q-text">EQ skills and competencies are non-cognitive abilities.</span></div>
+      <div class="qa-bottom"><span class="ans-badge">TRUE</span><span class="ans-text">(Lecture 21)</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="week-divider"></div>
+
+<!-- ═══════════ WEEK 6 ═══════════ -->
+<section id="week6" class="week-section">
+  <div class="week-header">
+    <span class="week-num">Week 06</span>
+    <span class="week-title">Positive Psychology, EI & Mental Health</span>
+  </div>
+
+  <div class="master-mnemonic">
+    <div class="mm-label">🧠 Week 6 Master Mnemonic</div>
+    <div class="mm-phrase">"Seligman's Positive Psychology: Pleasant Good Meaningful — NOT Luxurious"</div>
+    <div class="mm-breakdown">
+      <span class="mm-letter">S</span>eligman = Father of Positive Psychology &nbsp;|&nbsp;
+      3 routes to happiness: <span class="mm-letter">P</span>leasant Life, <span class="mm-letter">G</span>ood Life, <span class="mm-letter">M</span>eaningful Life — NOT Luxurious &nbsp;|&nbsp;
+      <span class="mm-letter">G</span>ood Life = using signature strengths to have more FLOW &nbsp;|&nbsp;
+      <span class="mm-letter">A</span>lexithymia = positively correlated with maladaptive coping &nbsp;|&nbsp;
+      <span class="mm-letter">L</span>ow EI + anxiety/depression = POSITIVE relationship &nbsp;|&nbsp;
+      <span class="mm-letter">S</span>ocioemotional Selectivity Theory = focus on positives as we age &nbsp;|&nbsp;
+      Sustainable Happiness Model = <span class="mm-letter">Lyubomirsky, Sheldon & Schkade</span>
+    </div>
+  </div>
+
+  <div class="concept-box">
+    <h3>📌 Positive Psychology Core</h3>
+    <div class="concept-grid">
+      <div class="concept-item"><div class="ci-label">Father of Positive Psychology</div><div class="ci-val">Martin Seligman</div></div>
+      <div class="concept-item"><div class="ci-label">Seligman's 3 Routes</div><div class="ci-val">Pleasant Life, Good Life, Meaningful Life</div></div>
+      <div class="concept-item"><div class="ci-label">Good Life =</div><div class="ci-val">Use signature strengths → Flow</div></div>
+      <div class="concept-item"><div class="ci-label">Positive Traits (examples)</div><div class="ci-val">Creativity & Excellence</div></div>
+      <div class="concept-item"><div class="ci-label">Sustainable Happiness Model</div><div class="ci-val">Lyubomirsky, Sheldon & Schkade</div></div>
+      <div class="concept-item"><div class="ci-label">Self-regulation</div><div class="ci-val">Ability to control impulses and moods</div></div>
+    </div>
+  </div>
+
+  <div class="trick-box">
+    <div class="tb-label">⚡ Wong's EI Scale — What's NOT in it?</div>
+    Wong's EI scale has: (1) Appraisal/expression of emotion in self, (2) Appraisal/recognition in others, (3) Regulation of emotion in self, (4) Use of emotion to facilitate performance. <strong>"Building relationships with others" is NOT in Wong's scale.</strong>
+  </div>
+
+  <div class="qa-grid">
+    <div class="qa-card">
+      <div class="qa-top"><span class="q-num">Q1</span><span class="q-text">Alexithymia has been positively correlated with maladaptive coping.</span></div>
+      <div class="qa-bottom"><span class="ans-badge">TRUE</span><span class="ans-text">Alexithymia (difficulty identifying feelings) → maladaptive coping. (Lecture 26)</span></div>
+    </div>
+    <div class="qa-card">
+      <div class="qa-top"><span class="q-num">Q2</span><span class="q-text">Higher EI may struggle to maintain work-life balance.</span></div>
+      <div class="qa-bottom"><span class="ans-badge">FALSE</span><span class="ans-text">Higher EI = BETTER work-life balance. (Lecture 29)</span></div>
+    </div>
+    <div class="qa-card">
+      <div class="qa-top"><span class="q-num">Q3</span><span class="q-text">_____ is the ability to control impulses and moods.</span></div>
+      <div class="qa-bottom"><span class="ans-badge">B — Self-regulation</span><span class="ans-text">(Lecture 26)</span></div>
+    </div>
+    <div class="qa-card">
+      <div class="qa-top"><span class="q-num">Q4</span><span class="q-text">_____ focused on returning to its neglected mission of empowering normal individuals.</span></div>
+      <div class="qa-bottom"><span class="ans-badge">A — Positive Psychology</span><span class="ans-text">(Lecture 30)</span></div>
+    </div>
+    <div class="qa-card">
+      <div class="qa-top"><span class="q-num">Q5</span><span class="q-text">Low EI has a positive relationship with anxiety and depressive disorders.</span></div>
+      <div class="qa-bottom"><span class="ans-badge">TRUE</span><span class="ans-text">Low EI → higher anxiety & depression. (Lecture 26)</span></div>
+    </div>
+    <div class="qa-card">
+      <div class="qa-top"><span class="q-num">Q6</span><span class="q-text">Father of Positive Psychology?</span></div>
+      <div class="qa-bottom"><span class="ans-badge">A — Martin Seligman</span><span class="ans-text">(Lecture 29)</span></div>
+    </div>
+    <div class="qa-card">
+      <div class="qa-top"><span class="q-num">Q7</span><span class="q-text">Which is NOT an important route to happiness (Seligman)?</span></div>
+      <div class="qa-bottom"><span class="ans-badge">D — Luxurious Life</span><span class="ans-text">Seligman's 3 routes: Pleasant, Good, Meaningful. NOT Luxurious! (Lecture 30)</span></div>
+    </div>
+    <div class="qa-card">
+      <div class="qa-top"><span class="q-num">Q8</span><span class="q-text">_____ = interested in what works; what is right with the person.</span></div>
+      <div class="qa-bottom"><span class="ans-badge">A — Positive Psychology</span><span class="ans-text">(Lecture 30)</span></div>
+    </div>
+    <div class="qa-card">
+      <div class="qa-top"><span class="q-num">Q9</span><span class="q-text">Which is NOT a dimension of Wong's EI scale?</span></div>
+      <div class="qa-bottom"><span class="ans-badge">D — Building relationships with others</span><span class="ans-text">(Lecture 28)</span></div>
+    </div>
+    <div class="qa-card">
+      <div class="qa-top"><span class="q-num">Q10</span><span class="q-text">"Using signature strengths to have more flow in life" = ?</span></div>
+      <div class="qa-bottom"><span class="ans-badge">A — Good Life</span><span class="ans-text">Good Life = engagement through strengths. (Lecture 30)</span></div>
+    </div>
+    <div class="qa-card">
+      <div class="qa-top"><span class="q-num">Q11</span><span class="q-text">Optimism enhances survival capacity of cancer/AIDS/heart disease patients.</span></div>
+      <div class="qa-bottom"><span class="ans-badge">TRUE</span><span class="ans-text">(Lecture 27)</span></div>
+    </div>
+    <div class="qa-card">
+      <div class="qa-top"><span class="q-num">Q12</span><span class="q-text">"Creativity and excellence" are examples of?</span></div>
+      <div class="qa-bottom"><span class="ans-badge">A — Positive Traits</span><span class="ans-text">Not emotions or institutions — they are TRAITS. (Lecture 30)</span></div>
+    </div>
+    <div class="qa-card">
+      <div class="qa-top"><span class="q-num">Q13</span><span class="q-text">Theory that says we develop ability to focus on positives as we grow?</span></div>
+      <div class="qa-bottom"><span class="ans-badge">B — Socioemotional Selectivity Theory</span><span class="ans-text">(Lecture 28)</span></div>
+    </div>
+    <div class="qa-card">
+      <div class="qa-top"><span class="q-num">Q14</span><span class="q-text">Direct reading classes on personality development = common EI enhancement method.</span></div>
+      <div class="qa-bottom"><span class="ans-badge">TRUE</span><span class="ans-text">(Lecture 27)</span></div>
+    </div>
+    <div class="qa-card">
+      <div class="qa-top"><span class="q-num">Q15</span><span class="q-text">Who proposed the Sustainable Happiness Model?</span></div>
+      <div class="qa-bottom"><span class="ans-badge">D — Lyubomirsky, Sheldon & Schkade</span><span class="ans-text">Not Seligman — common trick question! (Lecture 30)</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="week-divider"></div>
+
+<!-- ═══════════ WEEK 7 ═══════════ -->
+<section id="week7" class="week-section">
+  <div class="week-header">
+    <span class="week-num">Week 07</span>
+    <span class="week-title">Happiness, Leadership vs Management & EI Skills</span>
+  </div>
+
+  <div class="master-mnemonic">
+    <div class="mm-label">🧠 Week 7 Master Mnemonic</div>
+    <div class="mm-phrase">"40% Intentional Activity. Leaders = Long-term Personal Power. Smart Emotions, Cognitive Skills."</div>
+    <div class="mm-breakdown">
+      Intentional Activity → <span class="mm-letter">40%</span> of happiness &nbsp;|&nbsp;
+      <span class="mm-letter">L</span>eaders = long-term vision + personal power (not coercive) &nbsp;|&nbsp;
+      <span class="mm-letter">M</span>anagers: roles go BEYOND boundary (not well-defined) &nbsp;|&nbsp;
+      Leaders are NOT all managers; but <span class="mm-letter">All managers are at least leaders</span> &nbsp;|&nbsp;
+      EI = Smart with emotions (NOT nice, NOT emotional) &nbsp;|&nbsp;
+      Positive attitude & realistic expectations = <span class="mm-letter">Cognitive</span> skills &nbsp;|&nbsp;
+      <span class="mm-letter">N</span>urturant Task Leadership = a STYLE (not trait or situation)
+    </div>
+  </div>
+
+  <div class="trick-box">
+    <div class="tb-label">⚡ Most Confused: Leader vs Manager</div>
+    Leaders: beyond boundary, long-term, personal power, vision. Managers: well-defined roles, short-term, coercive power. "All managers are at least leaders" = TRUE. "All leaders are managers" = FALSE.
+  </div>
+
+  <div class="qa-grid">
+    <div class="qa-card">
+      <div class="qa-top"><span class="q-num">Q1</span><span class="q-text">Intentional activity contributes ___% to happiness.</span></div>
+      <div class="qa-bottom"><span class="ans-badge">C — 40%</span><span class="ans-text">Lyubomirsky: 50% genes, 10% circumstances, 40% intentional activity. (Lecture 31)</span></div>
+    </div>
+    <div class="qa-card">
+      <div class="qa-top"><span class="q-num">Q2</span><span class="q-text">Leader roles are well defined, manager roles are beyond the boundary.</span></div>
+      <div class="qa-bottom"><span class="ans-badge">FALSE</span><span class="ans-text">REVERSED! Manager = defined roles. Leader = beyond boundary. (Lecture 33)</span></div>
+    </div>
+    <div class="qa-card">
+      <div class="qa-top"><span class="q-num">Q3</span><span class="q-text">EI is about being _____ with your emotions.</span></div>
+      <div class="qa-bottom"><span class="ans-badge">A — Smart</span><span class="ans-text">"EI is not about being emotional — it's about being SMART with emotions." (Lecture 34)</span></div>
+    </div>
+    <div class="qa-card">
+      <div class="qa-top"><span class="q-num">Q4</span><span class="q-text">Having positive attitude towards life is a _____ skill for EI.</span></div>
+      <div class="qa-bottom"><span class="ans-badge">A — Cognitive</span><span class="ans-text">(Lecture 34)</span></div>
+    </div>
+    <div class="qa-card">
+      <div class="qa-top"><span class="q-num">Q5</span><span class="q-text">Which is NOT true for EI?</span></div>
+      <div class="qa-bottom"><span class="ans-badge">D — Being nice all the time</span><span class="ans-text">EI is about honesty and awareness, NOT always being nice. (Lecture 34)</span></div>
+    </div>
+    <div class="qa-card">
+      <div class="qa-top"><span class="q-num">Q6</span><span class="q-text">Leaders always believe in short-term achievement.</span></div>
+      <div class="qa-bottom"><span class="ans-badge">FALSE</span><span class="ans-text">Leaders = LONG-TERM vision. Managers focus on short-term. (Lecture 33)</span></div>
+    </div>
+    <div class="qa-card">
+      <div class="qa-top"><span class="q-num">Q7</span><span class="q-text">All managers are at least leaders, but all leaders are not managers.</span></div>
+      <div class="qa-bottom"><span class="ans-badge">TRUE</span><span class="ans-text">(Lecture 33)</span></div>
+    </div>
+    <div class="qa-card">
+      <div class="qa-top"><span class="q-num">Q8</span><span class="q-text">Developing realistic expectations is a _____ skill for EI.</span></div>
+      <div class="qa-bottom"><span class="ans-badge">A — Cognitive</span><span class="ans-text">(Lecture 34)</span></div>
+    </div>
+    <div class="qa-card">
+      <div class="qa-top"><span class="q-num">Q9</span><span class="q-text">Leadership relies more on _____ power (Kotter, 1990).</span></div>
+      <div class="qa-bottom"><span class="ans-badge">C — Personal</span><span class="ans-text">Leaders use personal power; managers use position/coercive power. (Lecture 33)</span></div>
+    </div>
+    <div class="qa-card">
+      <div class="qa-top"><span class="q-num">Q10</span><span class="q-text">Life satisfaction is Eudaimonic well-being.</span></div>
+      <div class="qa-bottom"><span class="ans-badge">FALSE</span><span class="ans-text">Life satisfaction = Hedonic well-being. Eudaimonic = purpose & meaning. (Lecture 31)</span></div>
+    </div>
+    <div class="qa-card">
+      <div class="qa-top"><span class="q-num">Q11</span><span class="q-text">EI is about being impulsive all the time.</span></div>
+      <div class="qa-bottom"><span class="ans-badge">FALSE</span><span class="ans-text">EI = managing impulses, not acting on them. (Lecture 34)</span></div>
+    </div>
+    <div class="qa-card">
+      <div class="qa-top"><span class="q-num">Q12</span><span class="q-text">Which is NOT an emotional skill of EI?</span></div>
+      <div class="qa-bottom"><span class="ans-badge">D — Developing unrealistic expectations</span><span class="ans-text">EI involves REALISTIC expectations! (Lecture 35)</span></div>
+    </div>
+    <div class="qa-card">
+      <div class="qa-top"><span class="q-num">Q13</span><span class="q-text">Nurturant Task Leadership is a leadership ___?</span></div>
+      <div class="qa-bottom"><span class="ans-badge">B — Style</span><span class="ans-text">Not a trait or situation — it's a STYLE. (Lecture 34)</span></div>
+    </div>
+    <div class="qa-card">
+      <div class="qa-top"><span class="q-num">Q14</span><span class="q-text">Love, work and play is a life enhancement strategy.</span></div>
+      <div class="qa-bottom"><span class="ans-badge">TRUE</span><span class="ans-text">(Lecture 32)</span></div>
+    </div>
+    <div class="qa-card">
+      <div class="qa-top"><span class="q-num">Q15</span><span class="q-text">Which is NOT a component of Ryff's Psychological Wellbeing model?</span></div>
+      <div class="qa-bottom"><span class="ans-badge">D — Apathy</span><span class="ans-text">Ryff's 6 components: Autonomy, Personal growth, Self-acceptance, Purpose in life, Environmental mastery, Positive relations. Apathy is NOT one. (Lecture 31)</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="week-divider"></div>
+
+<!-- ═══════════ WEEK 8 ═══════════ -->
+<section id="week8" class="week-section">
+  <div class="week-header">
+    <span class="week-num">Week 08</span>
+    <span class="week-title">Culture, Cultural Competence & Cross-Cultural EI</span>
+  </div>
+
+  <div class="master-mnemonic">
+    <div class="mm-label">🧠 Week 8 Master Mnemonic</div>
+    <div class="mm-phrase">"Non-Material Culture = Language & Values; Material = Tangible Things; CQ Has No Wellbeing"</div>
+    <div class="mm-breakdown">
+      Non-materialistic culture = language, beliefs, values (intangible) &nbsp;|&nbsp;
+      Materialistic culture = <span class="mm-letter">T</span>angible/physical &nbsp;|&nbsp;
+      Cultural Ethos = <span class="mm-letter">E</span>nduring &nbsp;|&nbsp;
+      Cultural Display Rules = rules for modifying emotional expressions &nbsp;|&nbsp;
+      CQ types: <span class="mm-letter">M</span>otivational, <span class="mm-letter">B</span>ehavioural, <span class="mm-letter">M</span>etacognitive, <span class="mm-letter">C</span>ognitive — <strong>NOT Wellbeing</strong> &nbsp;|&nbsp;
+      Bottom of cultural iceberg = <span class="mm-letter">H</span>ealth Status &nbsp;|&nbsp;
+      3 approaches to cross-cultural education: Attitudes, Knowledge, Skills (NOT Disregard)
+    </div>
+  </div>
+
+  <div class="concept-box">
+    <h3>📌 Cultural Competence Key Facts</h3>
+    <div class="concept-grid">
+      <div class="concept-item"><div class="ci-label">Cultural Competence</div><div class="ci-val">Process of learning to respond to cultural diversity in a social system</div></div>
+      <div class="concept-item"><div class="ci-label">Cultural Display Rules</div><div class="ci-val">Rules for modifying universal emotional expressions per social situation</div></div>
+      <div class="concept-item"><div class="ci-label">CQ Types (4)</div><div class="ci-val">Motivational, Behavioural, Metacognitive, Cognitive</div></div>
+      <div class="concept-item"><div class="ci-label">Cultural Iceberg — Bottom</div><div class="ci-val">Health Status (least visible)</div></div>
+      <div class="concept-item"><div class="ci-label">Material Culture</div><div class="ci-val">"Physical aspects that members can make, use and share"</div></div>
+      <div class="concept-item"><div class="ci-label">NOT Cultural Competence</div><div class="ci-val">Ignoring one's strengths & capabilities</div></div>
+    </div>
+  </div>
+
+  <div class="trick-box">
+    <div class="tb-label">⚡ Stereotyping Tricks</div>
+    To REDUCE stereotyping: monitor hidden attitudes, widen circle of friends, make conscious egalitarian decisions. "Making conscious egalitarian decision increases strength of stereotyping" = <strong>FALSE</strong> (it REDUCES it).
+  </div>
+
+  <div class="qa-grid">
+    <div class="qa-card">
+      <div class="qa-top"><span class="q-num">Q1</span><span class="q-text">_____ culture is our language, beliefs, values etc.</span></div>
+      <div class="qa-bottom"><span class="ans-badge">A — Non-materialistic</span><span class="ans-text">Non-material culture = intangible (language, beliefs, values). (Lecture 37)</span></div>
+    </div>
+    <div class="qa-card">
+      <div class="qa-top"><span class="q-num">Q2</span><span class="q-text">Monitor hidden attitudes before they're expressed = way to reduce stereotyping.</span></div>
+      <div class="qa-bottom"><span class="ans-badge">TRUE</span><span class="ans-text">(Lecture 39)</span></div>
+    </div>
+    <div class="qa-card">
+      <div class="qa-top"><span class="q-num">Q3</span><span class="q-text">_____ is NOT a characteristic of cultural competence.</span></div>
+      <div class="qa-bottom"><span class="ans-badge">C — Ignoring one's strengths</span><span class="ans-text">(Lecture 39)</span></div>
+    </div>
+    <div class="qa-card">
+      <div class="qa-top"><span class="q-num">Q4</span><span class="q-text">_____ is NOT a key element of culturally competent organizations.</span></div>
+      <div class="qa-bottom"><span class="ans-badge">C — Practicing discrimination</span><span class="ans-text">(Lecture 40)</span></div>
+    </div>
+    <div class="qa-card">
+      <div class="qa-top"><span class="q-num">Q5</span><span class="q-text">Process of learning to effectively respond to cultural diversity in a social system?</span></div>
+      <div class="qa-bottom"><span class="ans-badge">B — Cultural Competence</span><span class="ans-text">(Lecture 40)</span></div>
+    </div>
+    <div class="qa-card">
+      <div class="qa-top"><span class="q-num">Q6</span><span class="q-text">Materialistic Culture is ___?</span></div>
+      <div class="qa-bottom"><span class="ans-badge">A — Tangible</span><span class="ans-text">Material = physical/tangible. Non-material = intangible. (Lecture 37)</span></div>
+    </div>
+    <div class="qa-card">
+      <div class="qa-top"><span class="q-num">Q7</span><span class="q-text">Making conscious egalitarian decision increases strength of stereotyping.</span></div>
+      <div class="qa-bottom"><span class="ans-badge">FALSE</span><span class="ans-text">It REDUCES stereotyping, not increases it. (Lecture 39)</span></div>
+    </div>
+    <div class="qa-card">
+      <div class="qa-top"><span class="q-num">Q8</span><span class="q-text">Which is NOT a primary approach to cross-cultural education?</span></div>
+      <div class="qa-bottom"><span class="ans-badge">D — Disregard Awareness</span><span class="ans-text">3 approaches: Address Attitudes, Increase Knowledge, Develop Skills. (Lecture 40)</span></div>
+    </div>
+    <div class="qa-card">
+      <div class="qa-top"><span class="q-num">Q9</span><span class="q-text">"Rules dictating how universal emotional expressions should be modified per social situation" = ?</span></div>
+      <div class="qa-bottom"><span class="ans-badge">D — Cultural Display Rules</span><span class="ans-text">(Lecture 38)</span></div>
+    </div>
+    <div class="qa-card">
+      <div class="qa-top"><span class="q-num">Q10</span><span class="q-text">Which is NOT a type of cultural quotient (CQ)?</span></div>
+      <div class="qa-bottom"><span class="ans-badge">D — Wellbeing CQ</span><span class="ans-text">CQ types: Motivational, Behavioural, Metacognitive, Cognitive. No Wellbeing CQ. (Lecture 40)</span></div>
+    </div>
+    <div class="qa-card">
+      <div class="qa-top"><span class="q-num">Q11</span><span class="q-text">Culture is the transfer of knowledge, language, and values across generations.</span></div>
+      <div class="qa-bottom"><span class="ans-badge">TRUE</span><span class="ans-text">(Lecture 37)</span></div>
+    </div>
+    <div class="qa-card">
+      <div class="qa-top"><span class="q-num">Q12</span><span class="q-text">Cultural ethos is enduring in nature.</span></div>
+      <div class="qa-bottom"><span class="ans-badge">TRUE</span><span class="ans-text">(Lecture 38)</span></div>
+    </div>
+    <div class="qa-card">
+      <div class="qa-top"><span class="q-num">Q13</span><span class="q-text">Which is at the BOTTOM of the cultural iceberg?</span></div>
+      <div class="qa-bottom"><span class="ans-badge">A — Health Status</span><span class="ans-text">Most hidden/below surface = Health Status. (Lecture 39)</span></div>
+    </div>
+    <div class="qa-card">
+      <div class="qa-top"><span class="q-num">Q14</span><span class="q-text">Cultural differences exist in frequencies of antecedents that bring about emotion.</span></div>
+      <div class="qa-bottom"><span class="ans-badge">TRUE</span><span class="ans-text">(Lecture 37)</span></div>
+    </div>
+    <div class="qa-card">
+      <div class="qa-top"><span class="q-num">Q15</span><span class="q-text">"Physical aspects that members of a society can make, use and share" = ?</span></div>
+      <div class="qa-bottom"><span class="ans-badge">C — Material Culture</span><span class="ans-text">(Lecture 37)</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="week-divider"></div>
+
+<!-- ═══════════ QUICK REFERENCE ═══════════ -->
+<section id="quickref" class="week-section">
+  <div class="week-header">
+    <span class="week-num">Quick Ref</span>
+    <span class="week-title">The Ultimate Cheat Sheet — All Key Names & Numbers</span>
+  </div>
+
+  <div class="master-mnemonic">
+    <div class="mm-label">🧠 SUPER MNEMONIC — Remember ALL Key People</div>
+    <div class="mm-phrase">"Good Students Make Brilliant Progress — Sternberg Builds Ladders Wisely"</div>
+    <div class="mm-breakdown">
+      <span class="mm-letter">G</span>oleman = popularized EI &nbsp;|&nbsp;
+      <span class="mm-letter">S</span>tern (William) = IQ &nbsp;|&nbsp;
+      <span class="mm-letter">M</span>ayer & Salovey = 4-branch EI model &nbsp;|&nbsp;
+      <span class="mm-letter">B</span>ar-On = EQ-i, EQI (first measure), Reality testing &nbsp;|&nbsp;
+      <span class="mm-letter">P</span>radhan R.K. = EI Scale 2006 &nbsp;|&nbsp;
+      <span class="mm-letter">S</span>eligman = Father of Positive Psychology &nbsp;|&nbsp;
+      <span class="mm-letter">B</span>altes & Staudinger = Wisdom characteristics 1993 &nbsp;|&nbsp;
+      <span class="mm-letter">L</span>uria = 3 Brain units (1=Attention, 2=Processing, 3=Planning) &nbsp;|&nbsp;
+      <span class="mm-letter">W</span>ong = EI Scale (4 dimensions)
+    </div>
+  </div>
+
+  <div class="concept-box" style="margin-bottom:20px;">
+    <h3>📊 Key Numbers to Memorize</h3>
+    <table class="summary-table">
+      <thead><tr><th>Number</th><th>What It Refers To</th><th>Week</th></tr></thead>
+      <tbody>
+        <tr><td><strong style="color:var(--accent2)">80%</strong></td><td>EQ's contribution to success in life</td><td><span class="tag">W4</span></td></tr>
+        <tr><td><strong style="color:var(--accent2)">40%</strong></td><td>Happiness from intentional activity (Lyubomirsky)</td><td><span class="tag">W7</span></td></tr>
+        <tr><td><strong style="color:var(--accent2)">4</strong></td><td>Mayer & Salovey EI branches/components</td><td><span class="tag">W2</span></td></tr>
+        <tr><td><strong style="color:var(--accent2)">4</strong></td><td>Wisdom characteristics by Baltes & Staudinger</td><td><span class="tag">W1</span></td></tr>
+        <tr><td><strong style="color:var(--accent2)">3</strong></td><td>Sternberg's Triarchic model (3 parts)</td><td><span class="tag">W1</span></td></tr>
+        <tr><td><strong style="color:var(--accent2)">3</strong></td><td>Luria's brain functional units</td><td><span class="tag">W2</span></td></tr>
+        <tr><td><strong style="color:var(--accent2)">2006</strong></td><td>R.K. Pradhan's EI Scale year</td><td><span class="tag">W3</span></td></tr>
+        <tr><td><strong style="color:var(--accent2)">1993</strong></td><td>Baltes & Staudinger wisdom paper year</td><td><span class="tag">W1</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="concept-box">
+    <h3>🔥 Top Trick Questions — Must Know!</h3>
+    <table class="summary-table">
+      <thead><tr><th>Statement</th><th>Answer</th><th>Why</th></tr></thead>
+      <tbody>
+        <tr><td>Test measures what it's intended to → Reliable?</td><td style="color:#f76a8a">FALSE</td><td>That's VALIDITY</td></tr>
+        <tr><td>Leader roles well defined, manager roles beyond boundary</td><td style="color:#f76a8a">FALSE</td><td>REVERSED!</td></tr>
+        <tr><td>Realistic goals = Low EI characteristic?</td><td style="color:#f76a8a">FALSE</td><td>Realistic goals = HIGH EI</td></tr>
+        <tr><td>Life satisfaction = Eudaimonic well-being</td><td style="color:#f76a8a">FALSE</td><td>= Hedonic well-being</td></tr>
+        <tr><td>Thinking on the spot = Crystallized Intelligence?</td><td style="color:#f76a8a">FALSE</td><td>= Fluid Intelligence</td></tr>
+        <tr><td>Sustainable Happiness Model = Seligman?</td><td style="color:#f76a8a">FALSE</td><td>= Lyubomirsky, Sheldon & Schkade</td></tr>
+        <tr><td>EI is positively related to neuroticism?</td><td style="color:#f76a8a">FALSE</td><td>NEGATIVELY related</td></tr>
+        <tr><td>Egalitarian decision increases stereotyping strength?</td><td style="color:#f76a8a">FALSE</td><td>It REDUCES stereotyping</td></tr>
+        <tr><td>Processing = Pragmatic intelligence?</td><td style="color:#f76a8a">FALSE</td><td>= Contextual</td></tr>
+        <tr><td>Coding Theory = Theory of emotion?</td><td style="color:#f76a8a">FALSE</td><td>Not a real theory of emotion</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+</section>
+
+</div>
+
+<!-- ═══════════ LEARN / QUIZ SECTION ═══════════ -->
+<div id="learn" style="background:linear-gradient(180deg,#0d0f1a 0%,#0e0b1e 100%);border-top:1px solid #2a2f50;padding:60px 0 80px;">
+<div style="max-width:720px;margin:0 auto;padding:0 20px;">
+
+  <div style="text-align:center;margin-bottom:40px;">
+    <div style="display:inline-block;background:rgba(79,216,176,0.1);border:1px solid rgba(79,216,176,0.35);color:#4fd8b0;padding:5px 16px;border-radius:20px;font-size:12px;letter-spacing:2px;text-transform:uppercase;font-family:'DM Mono',monospace;margin-bottom:16px;">Interactive Mode</div>
+    <h2 style="font-family:'Playfair Display',serif;font-size:2rem;font-weight:900;color:#e8e9f5;margin-bottom:10px;">Practice Quiz</h2>
+    <p style="color:#8890b0;font-size:15px;">Pick a week, then answer — earn streaks, get instant feedback!</p>
+  </div>
+
+  <!-- FILTER BAR -->
+  <div id="quiz-filter" style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:32px;">
+    <button class="qf-btn active" data-week="all" onclick="filterQuiz('all',this)">All Weeks</button>
+    <button class="qf-btn" data-week="0" onclick="filterQuiz('0',this)">Week 0</button>
+    <button class="qf-btn" data-week="1" onclick="filterQuiz('1',this)">Week 1</button>
+    <button class="qf-btn" data-week="2" onclick="filterQuiz('2',this)">Week 2</button>
+    <button class="qf-btn" data-week="3" onclick="filterQuiz('3',this)">Week 3</button>
+    <button class="qf-btn" data-week="4" onclick="filterQuiz('4',this)">Week 4</button>
+    <button class="qf-btn" data-week="5" onclick="filterQuiz('5',this)">Week 5</button>
+    <button class="qf-btn" data-week="6" onclick="filterQuiz('6',this)">Week 6</button>
+    <button class="qf-btn" data-week="7" onclick="filterQuiz('7',this)">Week 7</button>
+    <button class="qf-btn" data-week="8" onclick="filterQuiz('8',this)">Week 8</button>
+  </div>
+
+  <!-- SCORE BAR -->
+  <div style="display:flex;gap:20px;justify-content:center;margin-bottom:28px;flex-wrap:wrap;">
+    <div style="background:#13162a;border:1px solid #2a2f50;border-radius:10px;padding:10px 22px;text-align:center;">
+      <div id="score-correct" style="font-family:'Playfair Display',serif;font-size:1.6rem;color:#4fd8b0;font-weight:700;">0</div>
+      <div style="font-size:11px;color:#8890b0;text-transform:uppercase;letter-spacing:1px;">Correct</div>
+    </div>
+    <div style="background:#13162a;border:1px solid #2a2f50;border-radius:10px;padding:10px 22px;text-align:center;">
+      <div id="score-wrong" style="font-family:'Playfair Display',serif;font-size:1.6rem;color:#f76a8a;font-weight:700;">0</div>
+      <div style="font-size:11px;color:#8890b0;text-transform:uppercase;letter-spacing:1px;">Wrong</div>
+    </div>
+    <div style="background:#13162a;border:1px solid #2a2f50;border-radius:10px;padding:10px 22px;text-align:center;">
+      <div id="score-streak" style="font-family:'Playfair Display',serif;font-size:1.6rem;color:#f7a26a;font-weight:700;">0🔥</div>
+      <div style="font-size:11px;color:#8890b0;text-transform:uppercase;letter-spacing:1px;">Streak</div>
+    </div>
+    <div style="background:#13162a;border:1px solid #2a2f50;border-radius:10px;padding:10px 22px;text-align:center;">
+      <div id="score-total" style="font-family:'Playfair Display',serif;font-size:1.6rem;color:#7c6af7;font-weight:700;">0</div>
+      <div style="font-size:11px;color:#8890b0;text-transform:uppercase;letter-spacing:1px;">Answered</div>
+    </div>
+  </div>
+
+  <!-- PROGRESS -->
+  <div style="margin-bottom:28px;">
+    <div style="display:flex;justify-content:space-between;font-size:12px;color:#8890b0;margin-bottom:6px;">
+      <span id="prog-label">Question 1 of 135</span>
+      <span id="prog-pct">0%</span>
+    </div>
+    <div style="background:#1a1e35;border-radius:99px;height:6px;">
+      <div id="prog-bar" style="background:linear-gradient(90deg,#7c6af7,#4fd8b0);border-radius:99px;height:6px;width:0%;transition:width 0.4s ease;"></div>
+    </div>
+  </div>
+
+  <!-- QUESTION CARD -->
+  <div id="qcard" style="background:#13162a;border:1px solid #2a2f50;border-radius:16px;overflow:hidden;transition:transform 0.15s;">
+
+    <div style="padding:24px 28px 20px;">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:16px;">
+        <span id="q-week-badge" style="font-family:'DM Mono',monospace;font-size:10px;color:#7c6af7;background:rgba(124,106,247,0.1);border:1px solid rgba(124,106,247,0.3);padding:3px 10px;border-radius:4px;letter-spacing:1px;text-transform:uppercase;">Week 0</span>
+        <span id="q-idx-badge" style="font-family:'DM Mono',monospace;font-size:10px;color:#8890b0;">Q1</span>
+      </div>
+      <div id="q-text" style="font-size:1.05rem;font-weight:600;color:#e8e9f5;line-height:1.6;min-height:52px;"></div>
+    </div>
+
+    <!-- OPTIONS -->
+    <div id="options-wrap" style="padding:4px 16px 20px;display:grid;gap:10px;"></div>
+
+    <!-- FEEDBACK -->
+    <div id="feedback-box" style="display:none;margin:0 16px 20px;border-radius:10px;padding:16px 20px;transition:all 0.3s;">
+      <div id="fb-header" style="font-weight:700;font-size:15px;margin-bottom:8px;"></div>
+      <div id="fb-body" style="font-size:13.5px;line-height:1.7;color:#c8cce8;"></div>
+    </div>
+
+    <!-- NEXT BUTTON -->
+    <div id="next-wrap" style="display:none;padding:0 16px 20px;">
+      <button onclick="nextQuestion()" style="width:100%;padding:13px;background:linear-gradient(135deg,#7c6af7,#5b4de0);border:none;border-radius:10px;color:#fff;font-size:15px;font-weight:600;cursor:pointer;font-family:'DM Sans',sans-serif;letter-spacing:0.3px;transition:opacity 0.2s;" onmouseover="this.style.opacity=0.85" onmouseout="this.style.opacity=1">
+        Next Question →
+      </button>
+    </div>
+  </div>
+
+  <!-- RESULTS SCREEN (hidden until done) -->
+  <div id="results-screen" style="display:none;text-align:center;padding:40px 20px;">
+    <div id="results-emoji" style="font-size:4rem;margin-bottom:16px;"></div>
+    <h3 style="font-family:'Playfair Display',serif;font-size:1.8rem;color:#e8e9f5;margin-bottom:10px;" id="results-title"></h3>
+    <p style="color:#8890b0;margin-bottom:28px;" id="results-sub"></p>
+    <button onclick="restartQuiz()" style="padding:13px 32px;background:linear-gradient(135deg,#7c6af7,#5b4de0);border:none;border-radius:10px;color:#fff;font-size:15px;font-weight:600;cursor:pointer;font-family:'DM Sans',sans-serif;">Try Again 🔁</button>
+  </div>
+
+</div>
+</div>
+
+<!-- CONFETTI CANVAS -->
+<canvas id="confetti-canvas" style="position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:9999;display:none;"></canvas>
+
+<style>
+.qf-btn {
+  padding: 7px 16px;
+  border-radius: 20px;
+  border: 1px solid #2a2f50;
+  background: #13162a;
+  color: #8890b0;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.qf-btn:hover { border-color: #7c6af7; color: #e8e9f5; }
+.qf-btn.active { background: rgba(124,106,247,0.15); border-color: #7c6af7; color: #c4beff; font-weight: 600; }
+
+.opt-btn {
+  width: 100%;
+  text-align: left;
+  padding: 13px 18px;
+  border-radius: 10px;
+  border: 1.5px solid #2a2f50;
+  background: #1a1e35;
+  color: #c8cce8;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.18s;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.opt-btn:hover:not(:disabled) { border-color: #7c6af7; background: rgba(124,106,247,0.08); color: #e8e9f5; transform: translateX(3px); }
+.opt-btn:disabled { cursor: default; }
+.opt-btn.correct { border-color: #4fd8b0 !important; background: rgba(79,216,176,0.12) !important; color: #9efde0 !important; }
+.opt-btn.wrong { border-color: #f76a8a !important; background: rgba(247,106,138,0.1) !important; color: #ffb3c1 !important; }
+.opt-btn .opt-letter {
+  min-width: 28px; height: 28px;
+  border-radius: 50%;
+  background: rgba(124,106,247,0.15);
+  border: 1px solid rgba(124,106,247,0.3);
+  color: #7c6af7;
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'DM Mono', monospace;
+  font-size: 11px; font-weight: 600;
+}
+.opt-btn.correct .opt-letter { background: rgba(79,216,176,0.2); border-color: #4fd8b0; color: #4fd8b0; }
+.opt-btn.wrong .opt-letter { background: rgba(247,106,138,0.2); border-color: #f76a8a; color: #f76a8a; }
+
+@keyframes cardShake {
+  0%,100%{transform:translateX(0)} 20%{transform:translateX(-8px)} 40%{transform:translateX(8px)} 60%{transform:translateX(-5px)} 80%{transform:translateX(5px)}
+}
+@keyframes cardPop {
+  0%{transform:scale(1)} 40%{transform:scale(1.025)} 100%{transform:scale(1)}
+}
+@keyframes slideUp {
+  from{opacity:0;transform:translateY(14px)} to{opacity:1;transform:translateY(0)}
+}
+</style>
+
+<script>
+const ALL_QUESTIONS = [
+  // WEEK 0
+  {week:0,q:"Anxiety is a negative emotion.",opts:["True","False"],ans:0,explain:"Anxiety is classified as a NEGATIVE emotion. Positive emotions include joy, pleasure, and happiness. (Lecture 1)"},
+  {week:0,q:"Joy, pleasure, and happiness are positive emotions.",opts:["True","False"],ans:0,explain:"All three are positive emotions — they enhance mood and well-being. (Lecture 1)"},
+  {week:0,q:"Emotional intelligence has emerged as an important concept of positive psychology.",opts:["True","False"],ans:0,explain:"EI is a cornerstone of positive psychology — it deals with understanding and managing emotions constructively. (Lecture 1)"},
+  {week:0,q:"The meaning of intelligence may vary from culture to culture.",opts:["True","False"],ans:0,explain:"Intelligence is culturally relative — different societies value different cognitive abilities. (Lecture 2)"},
+  {week:0,q:"Money is very important for happiness.",opts:["True","False"],ans:1,explain:"Research shows money has minimal impact on happiness beyond basic needs. Relationships, purpose, and gratitude matter far more. (Lecture 30)"},
+  {week:0,q:"Emotions are harmful for mind and body.",opts:["True","False"],ans:1,explain:"Emotions are NOT harmful — they are adaptive signals that guide our behavior. Suppressing them is what causes harm. (Lecture 9)"},
+  {week:0,q:"We cannot measure emotional intelligence.",opts:["True","False"],ans:1,explain:"EI CAN be measured using tools like MSCEIT, EQ-i, ECI, and R.K. Pradhan's EI Scale. (Lecture 13)"},
+  {week:0,q:"EQ and IQ are the same.",opts:["True","False"],ans:1,explain:"EQ and IQ are completely different — IQ measures cognitive ability; EQ measures emotional awareness and management. (Lecture 17)"},
+  {week:0,q:"Wisdom is nothing but the achievement of excellence.",opts:["True","False"],ans:0,explain:"Wisdom represents the highest form of excellence — it integrates knowledge, experience, and good judgment. (Lecture 4)"},
+  {week:0,q:"EI is the key to success in the business world.",opts:["True","False"],ans:0,explain:"Studies show EI is more predictive of workplace success than IQ. EQ gets you promoted; IQ gets you hired. (Lecture 26)"},
+
+  // WEEK 1
+  {week:1,q:"Which one of the following is NOT a theory of emotion?",opts:["James-Lange Theory","Cannon-Bard Theory","Schachter and Singer Theory","Coding Theory"],ans:3,explain:"James-Lange, Cannon-Bard, and Schachter-Singer are all real theories of emotion. 'Coding Theory' does not exist as a theory of emotion. (Lecture 1)"},
+  {week:1,q:"Wisdom deals with important or difficult matters of life and the human condition.",opts:["True","False"],ans:0,explain:"Wisdom is characterized by tackling profound, difficult life matters — it's deeper than ordinary knowledge. (Lecture 4)"},
+  {week:1,q:"William Stern gave the concept of ___.",opts:["EQ","CAS","IQ","Both EQ and IQ"],ans:2,explain:"William Stern coined the term IQ (Intelligence Quotient) in 1912. NOT EQ — that's a common trick! (Lecture 2)"},
+  {week:1,q:"In the full form of 'CAS', 'S' stands for?",opts:["Successive","System","Simultaneous","Social"],ans:1,explain:"CAS = Cognitive Assessment System. It was developed by Das and Naglieri to measure PASS cognitive processes. (Lecture 2)"},
+  {week:1,q:"Robert Sternberg gave the _________ process model.",opts:["Triarchic","Bi-factor","Multifactor","Two-factor"],ans:0,explain:"Sternberg's Triarchic theory has 3 parts: Componential (analytical), Experiential (creative), and Contextual (practical). (Lecture 3)"},
+  {week:1,q:"Processing is pragmatic intelligence.",opts:["True","False"],ans:1,explain:"FALSE — Processing is CONTEXTUAL intelligence in Sternberg's model. Pragmatic intelligence relates to practical wisdom. (Lecture 3)"},
+  {week:1,q:"Wisdom is expressed in terms of care, concern and commitment.",opts:["True","False"],ans:0,explain:"The 3 C's of Wisdom: Care, Concern, and Commitment. These are the core expressions of true wisdom. (Lecture 4)"},
+  {week:1,q:"'Arithmetic facts' is an example of?",opts:["Crystallized Intelligence","Broad Visual Perception","Broad retrieval ability","Fluid Intelligence"],ans:0,explain:"Crystallized Intelligence = accumulated factual knowledge (arithmetic, vocabulary, history). Fluid = thinking on the spot. (Lecture 5)"},
+  {week:1,q:"The ability to think on the spot and solve novel problems is Crystallized Intelligence.",opts:["True","False"],ans:1,explain:"FALSE! That is FLUID intelligence. Crystallized = stored, learned knowledge. Fluid = real-time problem solving. KEY TRICK! (Lecture 5)"},
+  {week:1,q:"Baltes and Staudinger described the four characteristics of wisdom in which year?",opts:["1990","2000","1993","1880"],ans:2,explain:"Baltes and Staudinger published their 4 characteristics of wisdom in 1993. (Lecture 4)"},
+  {week:1,q:"_______ intelligence is the factual knowledge about the world.",opts:["Crystallized","Fluid","Emotional","Social"],ans:0,explain:"Crystallized Intelligence = stored factual knowledge about the world (learned over time). Fluid = raw reasoning ability. (Lecture 5)"},
+  {week:1,q:"We can practice creativity to reach a stage of wisdom.",opts:["True","False"],ans:0,explain:"Creativity is one of the pathways to achieving wisdom. (Lecture 4)"},
+  {week:1,q:"Sacrifice is the highest level of _______.",opts:["Wisdom","Criticism","Neurosis","Apathy"],ans:0,explain:"Sacrifice represents the ultimate expression of wisdom — putting others and higher purposes above oneself. (Lecture 4)"},
+  {week:1,q:"The concept of emotional intelligence was popularized in mainstream society by?",opts:["Paul Ekman","Howard Gardner","Daniel Goleman","John Mayer"],ans:2,explain:"Daniel Goleman's 1995 book 'Emotional Intelligence' brought EI to the mainstream public. Mayer & Salovey first defined it academically. (Lecture 1)"},
+  {week:1,q:"__________ specialized in measuring psychological characteristics for intelligence and personality.",opts:["Psychometricians","Pediatricians","Neurologists","Cardiologist"],ans:0,explain:"Psychometricians are experts in psychological testing and measurement. (Lecture 5)"},
+
+  // WEEK 2
+  {week:2,q:"_________ refers to the stability of test score.",opts:["Reliability","Validity","Norm","Score"],ans:0,explain:"Reliability = consistency/stability of scores over time. If you take the test twice, you should get similar results. (Lecture 7)"},
+  {week:2,q:"________ is a standard score by the help of which we compare individual scores on a particular test.",opts:["Reliability","Validity","Norm","Apathy"],ans:2,explain:"Norm = standardized reference score that allows comparison of an individual's score against a group. (Lecture 8)"},
+  {week:2,q:"__________ is known as the first measure of emotional intelligence.",opts:["ECI","EQI","MSCEIT","BEIS"],ans:1,explain:"Bar-On's EQI (Emotional Quotient Inventory) was the FIRST measure of EI, developed in the 1980s. (Lecture 10)"},
+  {week:2,q:"____________ is the ability to identify and understand the interrelationship between emotions, thoughts and behaviour.",opts:["Emotional understanding","Emotional management","Apathy","Neurosis"],ans:0,explain:"Emotional Understanding = grasping how emotions connect to thoughts and behaviors — a core EI branch. (Lecture 10)"},
+  {week:2,q:"_________ is the ability to experience and express emotions in self and others appropriately.",opts:["IQ","Emotions","Interpersonal conflict","Emotional intelligence"],ans:3,explain:"This describes Emotional Intelligence — the ability to perceive, use, understand, and manage emotions. (Lecture 10)"},
+  {week:2,q:"Successive processing is a mental activity by which a person integrates stimuli in a specific serial order.",opts:["True","False"],ans:0,explain:"Successive processing = serial/sequential processing — stimuli processed one after another in order. Part of PASS theory. (Lecture 6)"},
+  {week:2,q:"CAS test is developed by?",opts:["DAS and Naglieri","Sternberg","Daniel Goleman","Martin Seligman"],ans:0,explain:"The CAS (Cognitive Assessment System) was developed by J.P. Das and Jack Naglieri, based on Luria's neuropsychological theory. (Lecture 6)"},
+  {week:2,q:"A culture fair or culture reduced test makes minimal use of language and does not ask for specific facts.",opts:["True","False"],ans:0,explain:"Culture-fair tests reduce cultural bias by minimizing language use and not requiring culturally specific knowledge. (Lecture 8)"},
+  {week:2,q:"According to Luria, the third functional unit of the brain is responsible for?",opts:["Planning","Attention","Information Processing","Information retrieval"],ans:0,explain:"Luria's 3 brain units: Unit 1 = Attention/arousal, Unit 2 = Information Processing/coding, Unit 3 = Planning/executive function. (Lecture 6)"},
+  {week:2,q:"WISC III can be used to assess infant intelligence.",opts:["True","False"],ans:1,explain:"FALSE — WISC III (Wechsler Intelligence Scale for Children) is for children aged 6–16, NOT infants. (Lecture 7)"},
+  {week:2,q:"A test may be called reliable if it measures what it is intended to measure.",opts:["True","False"],ans:1,explain:"CLASSIC TRAP! That definition is for VALIDITY, not reliability. Reliability = consistency of scores. Validity = accuracy of measurement. (Lecture 7)"},
+  {week:2,q:"Mayer and Salovey defined EI in terms of ____________ major components.",opts:["Two","Three","Six","Four"],ans:3,explain:"Mayer & Salovey's 4-branch model: (1) Perceiving emotions, (2) Using emotions, (3) Understanding emotions, (4) Managing emotions. (Lecture 10)"},
+  {week:2,q:"Stanford-Binet's Test is a set of?",opts:["Code-graded items","Aptitude-graded items","Age-graded items","Sociocultural items"],ans:2,explain:"Stanford-Binet uses age-graded items — questions are organized by the age at which most children can answer them. (Lecture 7)"},
+  {week:2,q:"_____ intelligence = ability to notice moods, temperaments, motivations and intentions of other people.",opts:["Intrapersonal","Bodily-Kinesthetic","Interpersonal","Existential"],ans:2,explain:"Interpersonal intelligence = understanding OTHERS. Intrapersonal = understanding YOURSELF. From Gardner's Multiple Intelligences. (Lecture 6)"},
+  {week:2,q:"Binet and Simon created the first intelligence test.",opts:["True","False"],ans:0,explain:"Alfred Binet and Théodore Simon created the first standardized intelligence test in 1905 (Binet-Simon Scale). (Lecture 7)"},
+
+  // WEEK 3
+  {week:3,q:"Which one of the following is NOT a characteristic of a person with low EI?",opts:["Blind ambition","Realistic goals","Relentless striving","Need to seem perfect"],ans:1,explain:"Realistic goals = HIGH EI trait. Low EI = blind ambition, relentless striving, need to seem perfect, arrogance. (Lecture 11)"},
+  {week:3,q:"Person with __________ EI can easily make acquaintances and friends.",opts:["Low","High","Neutral","Very low"],ans:1,explain:"High EI = strong social skills = easily builds meaningful relationships and friendships. (Lecture 12)"},
+  {week:3,q:"___________ is more scientific in nature.",opts:["Projective test","Psychometric test","Clinical interview","Behavioural assessment"],ans:1,explain:"Psychometric tests are standardized, objective, and scientifically validated. Projective tests are subjective. (Lecture 13)"},
+  {week:3,q:"Reality testing is associated with Bar-On Theory of Emotional Intelligence.",opts:["True","False"],ans:0,explain:"Yes — Reality testing is a key sub-component within Bar-On's adaptability scale in EQ-i. (Lecture 12)"},
+  {week:3,q:"Projective test is ___________.",opts:["Subjective","Objective","Numerical","Quantitative"],ans:0,explain:"Projective tests (like TAT, Rorschach) are subjective — responses are interpreted by the examiner. (Lecture 13)"},
+  {week:3,q:"Person with high EI knows how to make _____ emotions last when they experience it.",opts:["Positive","Negative","Sad","Fearful"],ans:0,explain:"High EI individuals know how to savor and extend positive emotional experiences. (Lecture 12)"},
+  {week:3,q:"A little anxiety helps us focus the mind; too much can paralyze it.",opts:["True","False"],ans:0,explain:"This is the Yerkes-Dodson law — moderate arousal/anxiety optimizes performance; too much impairs it. (Lecture 11)"},
+  {week:3,q:"_________ take less time and is cost effective.",opts:["Projective Test","Psychometric test","Behavioural Assessment","Clinical Interview"],ans:1,explain:"Psychometric tests are quick, standardized, and affordable compared to projective tests or clinical interviews. (Lecture 13)"},
+  {week:3,q:"'TAT' is a?",opts:["Discourse Analysis","Psychometric Test","Projective test","Aptitude Test"],ans:2,explain:"TAT = Thematic Apperception Test — a classic projective test where participants tell stories about ambiguous images. (Lecture 12)"},
+  {week:3,q:"In corporate world IQ gets you ___________.",opts:["Hired","Meditated","Neurosis","All of these"],ans:0,explain:"'IQ gets you hired, EQ gets you promoted.' IQ is the entry ticket; EQ drives long-term career success. (Lecture 11)"},
+  {week:3,q:"'EQ-i' is based on?",opts:["Ability-based model of Mayer and Salovey","Goleman's Model","Bar-On's Model","Cooper and Sawaf's Model"],ans:2,explain:"EQ-i (Emotional Quotient Inventory) is Reuven Bar-On's model with 5 scales: Intrapersonal, Interpersonal, Adaptability, Stress Management, General Mood. (Lecture 13)"},
+  {week:3,q:"'IRI' stands for?",opts:["Intrapersonal Receptivity Index","Interpersonal Receptivity Index","Interpersonal Reactivity Index","Intrapersonal Response Index"],ans:2,explain:"IRI = Interpersonal REACTIVITY Index (not Receptivity!). It measures empathy across 4 dimensions. (Lecture 15)"},
+  {week:3,q:"Emotional literacy helps develop a sound emotional vocabulary to recognize and understand emotions.",opts:["True","False"],ans:0,explain:"Emotional literacy = the ability to name, read, and understand emotions in yourself and others. (Lecture 14)"},
+  {week:3,q:"EI scale was developed by R.K.Pradhan in 2006.",opts:["True","False"],ans:0,explain:"R.K. Pradhan developed his EI Scale in 2006. Remember: Pradhan + 2006. (Lecture 14)"},
+  {week:3,q:"SRT is a Psychometric Test.",opts:["True","False"],ans:1,explain:"FALSE — SRT (Story Response Test) is a projective test, not a psychometric one. (Lecture 12)"},
+
+  // WEEK 4
+  {week:4,q:"AQ stands for?",opts:["Apathy Quotient","Attraction Quotient","Adversity Quotient","Application Quotient"],ans:2,explain:"AQ = Adversity Quotient — measures how well a person handles adversity, challenges, and setbacks. (Lecture 17)"},
+  {week:4,q:"According to research, EQ contributes to what percentage of a person's success in life?",opts:["30%","70%","90%","80%"],ans:3,explain:"Research shows EQ contributes ~80% to life success! IQ accounts for only about 20%. (Lecture 17)"},
+  {week:4,q:"EI/EQ distinguishes the best from the rest.",opts:["True","False"],ans:0,explain:"EI is THE differentiating factor between star performers and average ones, especially in leadership roles. (Lecture 17)"},
+  {week:4,q:"If a person is good at resilience, he is likely to deal effectively with difficult situations.",opts:["True","False"],ans:0,explain:"Resilience = the ability to bounce back and adapt — directly enables effective coping with hardship. (Lecture 16)"},
+  {week:4,q:"Resilience refers to ___________.",opts:["The ability to avoid stress and adversity","Thriving upon stress and quickly recovering from adversity","Experiencing denial","Suppressing emotions to handle stress"],ans:1,explain:"Resilience is NOT avoiding stress — it's thriving WITHIN it and recovering QUICKLY. It's proactive, not avoidant. (Lecture 16)"},
+  {week:4,q:"If you have a good number of people around you during stress, your interpersonal communication is ___?",opts:["Very Bad","Worst","Can't Say","Good"],ans:3,explain:"A strong social support network during stress is a clear indicator of good interpersonal communication skills. (Lecture 18)"},
+  {week:4,q:"A person with positive outlook always thinks challenges are ________.",opts:["Trouble","Opportunities","Hindrance","Learning obstacles"],ans:1,explain:"Positive outlook = reframing challenges as opportunities for growth. This is a hallmark of high EI. (Lecture 19)"},
+  {week:4,q:"_______ means ability to think something new that never existed before.",opts:["Neurosis","Neutral","Creativity","Apathy"],ans:2,explain:"Creativity = generating truly novel ideas or solutions that didn't exist before. It's a key EI-related skill. (Lecture 18)"},
+  {week:4,q:"People having ________ always have patience, composure, confidence and generate multiple solutions.",opts:["Positive outlook","Trouble","Apathy","Neuropathy"],ans:0,explain:"Positive outlook people approach problems calmly from multiple angles — patience, composure, and confidence are its markers. (Lecture 19)"},
+  {week:4,q:"EQ develops continuously throughout life, whereas IQ declines after a certain age.",opts:["True","False"],ans:0,explain:"EQ is lifelong and growable. IQ peaks in early adulthood and declines with age. This is a key distinction! (Lecture 17)"},
+  {week:4,q:"Integrity means acting openly, honestly and consistently.",opts:["True","False"],ans:0,explain:"The 3 pillars of integrity: Open + Honest + Consistent. All three must be present. (Lecture 20)"},
+  {week:4,q:"________ is the hopefulness that life will be brighter in the future.",opts:["Optimism","Apathy","Bipolar","Unipolar"],ans:0,explain:"Optimism = positive expectation about future outcomes. Research shows it improves mental and physical health. (Lecture 16)"},
+  {week:4,q:"Listening to one's inner voice is known as ________.",opts:["Intuition","Inspiration","Apathy","Honesty"],ans:0,explain:"Intuition = trusting your inner voice / gut feeling. It's a form of emotional wisdom built from experience. (Lecture 19)"},
+  {week:4,q:"IQ is componential in nature.",opts:["True","False"],ans:0,explain:"IQ is componential — it maps to Sternberg's componential/analytical intelligence (the academic, logical side). (Lecture 17)"},
+  {week:4,q:"______ is the ability to turn negative opinions, thoughts or ideas into positive ones.",opts:["Apathy","Creativity","Constructive discontent","Intentionality"],ans:2,explain:"Constructive Discontent = the skill of positively reframing negatives. It's an EI-related emotional skill. (Lecture 18)"},
+
+  // WEEK 5
+  {week:5,q:"__________ is displaying only concerns about others.",opts:["Allopathy","Sympathy","Apathy","Hatred"],ans:1,explain:"Sympathy = feeling concern FOR others without sharing their feeling. Empathy = actually feeling WHAT they feel. (Lecture 23)"},
+  {week:5,q:"Quantitative assessment is number based; qualitative assessment is in terms of?",opts:["Words, art forms","Derivation forms","Data points, statistical methods","Artificial forms"],ans:0,explain:"Qualitative = words, narratives, art forms. Quantitative = numbers, statistics. (Lecture 24)"},
+  {week:5,q:"___________ learner has deep understanding of oneself and respects complex identities, histories, and cultures of others.",opts:["Competent","Empowered","Informed","Responsible"],ans:3,explain:"Responsible Learner = self-aware + culturally respectful. Informed Learner = understands human imagination and cultures. (Lecture 23)"},
+  {week:5,q:"Deficient emotional skills may be the reason more than half of marriages end in divorce.",opts:["True","False"],ans:0,explain:"Research links poor emotional skills to relationship failure — inability to manage conflict, empathize, or communicate emotionally. (Lecture 25)"},
+  {week:5,q:"EBI First Year Initiative is a?",opts:["Quantitative Assessment","Qualitative Assessment","Both Quantitative and Qualitative Assessment","None of these"],ans:0,explain:"EBI First Year Initiative is a quantitative assessment tool. (Lecture 24)"},
+  {week:5,q:"Who understands the human imagination, expression, and the products of many cultures?",opts:["Empowered Learner","Informed Learner","Responsible Learner","None of these"],ans:1,explain:"Informed Learner = understands human creativity, imagination, and cultural expressions. (Lecture 23)"},
+  {week:5,q:"Which is a major component of Bar-On's Theory of EI?",opts:["Knowing one's emotion","Recognizing emotions in others","Understanding and analysing emotions","Stress management"],ans:3,explain:"Bar-On's 5 scales: Intrapersonal, Interpersonal, Adaptability, STRESS MANAGEMENT, General Mood. The others listed are from Goleman/Mayer-Salovey. (Lecture 25)"},
+  {week:5,q:"There is a direct association between EI and self-actualization need.",opts:["True","False"],ans:0,explain:"High EI supports self-actualization (top of Maslow's hierarchy) — emotionally intelligent people pursue growth and meaning. (Lecture 23)"},
+  {week:5,q:"'Social Responsibility' comes under __________ in the EQ-i.",opts:["Personal and interpersonal effectiveness","Effective Relationship","Interpersonal Scales","Self-Awareness"],ans:2,explain:"In Bar-On's EQ-i, Social Responsibility is a sub-component within the Interpersonal scale. (Lecture 24)"},
+  {week:5,q:"_______ measure student writing and presentations by self, peers, and others.",opts:["E-Port","Student Narratives","The Bull's Eye","Rubrics"],ans:3,explain:"Rubrics = structured assessment criteria for evaluating writing, presentations, and performance across multiple raters. (Lecture 24)"},
+  {week:5,q:"Emotional intelligence is positively related to neuroticism.",opts:["True","False"],ans:1,explain:"FALSE — EI is NEGATIVELY related to neuroticism. Higher EI = lower neuroticism (more emotional stability). (Lecture 25)"},
+  {week:5,q:"___ leader always assimilates diverse ideas from different people.",opts:["Impulsive","Emotionally intelligent","Apathetic","Close-minded"],ans:1,explain:"Emotionally intelligent leaders are inclusive — they actively gather and integrate diverse perspectives. (Lecture 23)"},
+  {week:5,q:"EI creates awareness about displaying ___ towards others.",opts:["Apathy","Hostility","Empathy","Aggressiveness"],ans:2,explain:"EI cultivates empathy — the ability to understand and share the feelings of others. (Lecture 22)"},
+  {week:5,q:"EI leaders transform negative situations by understanding _____ needs of their people.",opts:["Financial","Physical","Social","Emotional"],ans:3,explain:"EI leaders understand and respond to the emotional needs of their team to turn negatives into positives. (Lecture 22)"},
+  {week:5,q:"EQ skills and competencies are non-cognitive abilities.",opts:["True","False"],ans:0,explain:"EQ competencies are non-cognitive — they involve emotional and social skills, not just intellectual/cognitive processing. (Lecture 21)"},
+
+  // WEEK 6
+  {week:6,q:"Alexithymia has been positively correlated with maladaptive coping.",opts:["True","False"],ans:0,explain:"Alexithymia = difficulty identifying/describing feelings. This leads to unhealthy coping strategies. (Lecture 26)"},
+  {week:6,q:"Individuals with higher levels of EI may struggle to maintain an effective work-life balance.",opts:["True","False"],ans:1,explain:"FALSE — Higher EI is associated with BETTER work-life balance, not worse. EI helps manage stress and set boundaries. (Lecture 29)"},
+  {week:6,q:"_____ is the ability to control impulses and moods.",opts:["Empathy","Self-regulation","Social skills","Motivation"],ans:1,explain:"Self-regulation = controlling impulses, emotions, and moods. It's one of Goleman's 5 EI competencies. (Lecture 26)"},
+  {week:6,q:"___________focused on returning to its neglected mission of empowering normal individuals to become stronger.",opts:["Positive psychology","Cognitive psychology","Clinical psychology","Industrial psychology"],ans:0,explain:"Positive psychology shifted focus from dysfunction to flourishing — what makes life worth living. (Lecture 30)"},
+  {week:6,q:"Low EI has a positive relationship with anxiety and depressive disorders.",opts:["True","False"],ans:0,explain:"TRUE — Low EI = higher vulnerability to anxiety and depression. EI acts as a buffer for mental health. (Lecture 26)"},
+  {week:6,q:"Who is known as the Father of Positive Psychology?",opts:["Martin Seligman","Daniel Goleman","John D. Mayer","Peter Salovey"],ans:0,explain:"Martin Seligman founded the positive psychology movement in 1998. Remember: Seligman = Positive Psychology. (Lecture 29)"},
+  {week:6,q:"According to Seligman, which is NOT an important route to happiness?",opts:["Pleasant life","Good life","Meaningful life","Luxurious life"],ans:3,explain:"Seligman's 3 routes: Pleasant Life (positive emotions), Good Life (engagement/flow), Meaningful Life (purpose). 'Luxurious' is NOT one! (Lecture 30)"},
+  {week:6,q:"_______ is a psychology interested in what works rather than what does not.",opts:["Positive psychology","Cognitive psychology","Clinical psychology","Industrial psychology"],ans:0,explain:"Positive psychology asks 'what is RIGHT with you?' instead of 'what is wrong?' — a strength-based approach. (Lecture 30)"},
+  {week:6,q:"Which is NOT a dimension of Wong's emotional intelligence scale?",opts:["Appraisal and expression of emotion in self","Appraisal and recognition of emotions in others","Regulation of emotions in self","Building relationships with others"],ans:3,explain:"Wong's 4 EI dimensions: (1) Appraise self, (2) Appraise others, (3) Regulate self, (4) Use emotions. 'Building relationships' is NOT included. (Lecture 28)"},
+  {week:6,q:"'Knowing your signature strength and recreating your life to use those strengths to have more flow' illustrates?",opts:["Good Life","Pleasant Life","Meaningful life","Adventurous life"],ans:0,explain:"Good Life = using signature strengths to achieve FLOW (Csikszentmihalyi's concept of optimal engagement). (Lecture 30)"},
+  {week:6,q:"Optimism enhances survival capacity of cancer patients and people with heart diseases or AIDS.",opts:["True","False"],ans:0,explain:"Research confirms optimism boosts immune function and survival rates in chronic illness patients. (Lecture 27)"},
+  {week:6,q:"'Creativity and excellence' are examples of _____.",opts:["Positive Trait","Positive Emotions","Positive Institution","None of these"],ans:0,explain:"Positive Traits (e.g., creativity, excellence, courage) are one of the 3 pillars of positive psychology alongside positive emotions and positive institutions. (Lecture 30)"},
+  {week:6,q:"The theory of ______ says that as we grow, we focus more on positives rather than negatives.",opts:["Emotion Regulation","Socioemotional Selectivity","Attachment","Emotional Intelligence"],ans:1,explain:"Socioemotional Selectivity Theory (Carstensen) — older adults prioritize positive emotional experiences and meaningful relationships. (Lecture 28)"},
+  {week:6,q:"Direct reading classes on personality development and value education is a common method for enhancing EI.",opts:["True","False"],ans:0,explain:"Direct instruction in personality development and values education is a recognized formal method for EI enhancement. (Lecture 27)"},
+  {week:6,q:"Who proposed the Sustainable Happiness Model?",opts:["Martin Seligman","Daniel Kahneman","Ed Diener","Sonja Lyubomirsky, Kennon M. Sheldon & David Schkade"],ans:3,explain:"TRICK QUESTION! Many confuse this with Seligman. The Sustainable Happiness Model was proposed by Lyubomirsky, Sheldon & Schkade. (Lecture 30)"},
+
+  // WEEK 7
+  {week:7,q:"According to research intentional activity contributes __________ of happiness.",opts:["50%","30%","40%","45%"],ans:2,explain:"Lyubomirsky's Happiness Formula: 50% genetic set point + 10% life circumstances + 40% intentional activity. (Lecture 31)"},
+  {week:7,q:"Leader roles are well defined, whereas manager roles are beyond the boundary.",opts:["True","False"],ans:1,explain:"REVERSED! Manager = well-defined roles within structure. Leader = goes beyond defined boundaries. KEY TRICK! (Lecture 33)"},
+  {week:7,q:"EI is about being __________ with your emotions.",opts:["Smart","Indifferent","Reckless","Distant"],ans:0,explain:"'EI is not about being emotional — it's about being SMART with your emotions.' — Core definition. (Lecture 34)"},
+  {week:7,q:"Having a positive attitude towards life is a _________ skill to enhance EI.",opts:["Cognitive","Behavioural","Physical","Mechanical"],ans:0,explain:"Positive attitude = a COGNITIVE skill for EI enhancement (how we think and perceive). (Lecture 34)"},
+  {week:7,q:"Which statement is NOT true for EI?",opts:["EI is about being honest","EI is about being aware of your feelings","EI is about being smart with your emotions","EI is about being nice all the time"],ans:3,explain:"Being nice ALL THE TIME is NOT EI — EI involves authentic emotional management including setting limits, disagreeing respectfully, etc. (Lecture 34)"},
+  {week:7,q:"Leaders always believe in short-term achievement.",opts:["True","False"],ans:1,explain:"FALSE — Leaders are long-term visionaries. Managers focus on short-term operational goals. (Lecture 33)"},
+  {week:7,q:"All managers are at least leaders, but all leaders are not managers.",opts:["True","False"],ans:0,explain:"TRUE — Managing requires leading people; but leaders can exist without formal managerial authority. (Lecture 33)"},
+  {week:7,q:"Developing realistic expectations is a _____ skill to enhance EI.",opts:["Cognitive","Behavioural","Physical","Mechanical"],ans:0,explain:"Realistic expectations = cognitive skill (involves thinking patterns and mental modeling). (Lecture 34)"},
+  {week:7,q:"Leadership relies more on __________ power according to Kotter, 1990.",opts:["Coding","Coercive","Personal","Negative"],ans:2,explain:"Kotter (1990): Leaders use personal power (influence, charisma, relationships). Managers use positional/coercive power. (Lecture 33)"},
+  {week:7,q:"Life satisfaction is Eudaimonic well-being.",opts:["True","False"],ans:1,explain:"FALSE — Life satisfaction is HEDONIC well-being (pleasure & satisfaction). Eudaimonic = purpose, meaning, and flourishing. (Lecture 31)"},
+  {week:7,q:"EI is about being impulsive all the time.",opts:["True","False"],ans:1,explain:"FALSE — EI is literally about MANAGING impulses, not acting on them impulsively. (Lecture 34)"},
+  {week:7,q:"Which is NOT an emotional skill of EI?",opts:["Expressing, identifying and labelling feelings","Managing feelings and impulses","Delaying gratification and reducing stress","Developing unrealistic expectations"],ans:3,explain:"Developing UNREALISTIC expectations is NOT an EI skill — EI involves REALISTIC appraisal and expectation-setting. (Lecture 35)"},
+  {week:7,q:"Nurturant Task Leadership is a leadership __________.",opts:["Trait","Style","Situation","None of These"],ans:1,explain:"Nurturant Task Leadership = a STYLE of leadership (not a trait or situational type). (Lecture 34)"},
+  {week:7,q:"Love, work and play is a life enhancement strategy.",opts:["True","False"],ans:0,explain:"Love, work, and play are the three essential domains of a fulfilling, balanced life. (Lecture 32)"},
+  {week:7,q:"Which is NOT a component of Ryff's Psychological Wellbeing model?",opts:["Autonomy","Personal growth","Self-acceptance","Apathy"],ans:3,explain:"Ryff's 6 components: Autonomy, Personal growth, Self-acceptance, Environmental mastery, Purpose in life, Positive relations. Apathy is NOT one! (Lecture 31)"},
+
+  // WEEK 8
+  {week:8,q:"___________ culture is called our language, beliefs, values etc.",opts:["Non-materialistic","Materialistic","Economic","Technological"],ans:0,explain:"Non-material culture = intangible aspects (language, beliefs, values, norms, traditions). Material = physical objects. (Lecture 37)"},
+  {week:8,q:"Monitor and attempt to make better hidden attitudes before they are expressed is a way to reduce stereotyping.",opts:["True","False"],ans:0,explain:"Monitoring implicit biases before they manifest in behavior is a key strategy for reducing stereotyping. (Lecture 39)"},
+  {week:8,q:"_________ is NOT a characteristic of cultural competence.",opts:["Valuing differences/similarities between groups","Making knowledge of culture part of oneself","Ignoring one's strengths and capabilities","Recognizing importance of person's life context"],ans:2,explain:"Cultural competence requires LEVERAGING strengths, not ignoring them. Ignoring strengths contradicts competence. (Lecture 39)"},
+  {week:8,q:"________ is NOT a key element of culturally competent organizations.",opts:["Value diversity","Acquire and institutionalize cultural knowledge","Practicing discrimination","Manage the dynamics of difference"],ans:2,explain:"Discrimination is the OPPOSITE of cultural competence. Culturally competent organizations value diversity and inclusion. (Lecture 40)"},
+  {week:8,q:"A process of learning that leads to ability to effectively respond to challenges posed by cultural diversity is known as?",opts:["Cultural Incapacity","Cultural Competence","Cultural Destructiveness","Cultural Incompetence"],ans:1,explain:"Cultural Competence = the ongoing process of learning to function effectively within diverse cultural contexts. (Lecture 40)"},
+  {week:8,q:"Materialistic Culture is _______ .",opts:["Tangible","Non-tangible","Neurotic","Irrational"],ans:0,explain:"Material culture = tangible/physical objects that members of a society create, use, and share. (Lecture 37)"},
+  {week:8,q:"Making a conscious decision to be egalitarian increases the strength of stereotyping.",opts:["True","False"],ans:1,explain:"FALSE — Being egalitarian REDUCES stereotyping. It widens one's circle and breaks down prejudice. (Lecture 39)"},
+  {week:8,q:"Which is NOT a primary approach to cross-cultural education?",opts:["Address Attitudes","Increase Knowledge","Develop Skills","Disregard Awareness"],ans:3,explain:"The 3 approaches to cross-cultural education: Address Attitudes, Increase Knowledge, Develop Skills. 'Disregard' opposes the entire purpose! (Lecture 40)"},
+  {week:8,q:"'Rules dictating how universal emotional expressions should be modified according to specific social situations' is known as?",opts:["Social Conventions","Cultural Norms","Emotional Etiquette","Cultural Display Rules"],ans:3,explain:"Cultural Display Rules = socially learned rules for when/how to express or suppress universal emotions based on context. (Lecture 38)"},
+  {week:8,q:"Which is NOT a type of cultural quotient (CQ)?",opts:["Motivational CQ","Behavioural CQ","Metacognitive CQ","Wellbeing CQ"],ans:3,explain:"The 4 CQ types: Motivational, Behavioural, Metacognitive, and Cognitive. 'Wellbeing CQ' does NOT exist. (Lecture 40)"},
+  {week:8,q:"Culture is the transfer of knowledge, language, and values from one generation to another.",opts:["True","False"],ans:0,explain:"This is the fundamental definition of culture — intergenerational transmission of knowledge and values. (Lecture 37)"},
+  {week:8,q:"Cultural ethos is enduring in nature.",opts:["True","False"],ans:0,explain:"Cultural ethos = the deeply held values and spirit of a culture — it is enduring and long-lasting. (Lecture 38)"},
+  {week:8,q:"Which of the following is at the BOTTOM of the cultural iceberg?",opts:["Health Status","Marital Status","Gender","Religion"],ans:0,explain:"Cultural iceberg: visible above water = observable behaviors. Bottom (hidden) = deep values, beliefs, Health Status. (Lecture 39)"},
+  {week:8,q:"Cultural differences exist in the frequencies of antecedents that bring about an emotion.",opts:["True","False"],ans:0,explain:"Different cultures have different triggers for the same emotions — what causes shame, pride, or anger varies culturally. (Lecture 37)"},
+  {week:8,q:"'The physical aspects that members of a society can make, use and share' is known as?",opts:["Non-material culture","Symbol","Material culture","Norms"],ans:2,explain:"Material culture = physical artifacts — tools, buildings, clothing, food — anything tangible. (Lecture 37)"},
+];
+
+let quizPool = [...ALL_QUESTIONS];
+let currentIdx = 0;
+let answered = 0;
+let correct = 0;
+let wrong = 0;
+let streak = 0;
+let bestStreak = 0;
+let shuffled = [];
+
+function shuffle(arr) {
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function filterQuiz(week, btn) {
+  document.querySelectorAll('.qf-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  if (week === 'all') {
+    quizPool = [...ALL_QUESTIONS];
+  } else {
+    quizPool = ALL_QUESTIONS.filter(q => q.week === parseInt(week));
+  }
+  correct = 0; wrong = 0; streak = 0; answered = 0; currentIdx = 0;
+  updateScores();
+  document.getElementById('results-screen').style.display = 'none';
+  document.getElementById('qcard').style.display = 'block';
+  shuffled = shuffle(quizPool);
+  loadQuestion();
+}
+
+function loadQuestion() {
+  if (currentIdx >= shuffled.length) {
+    showResults();
+    return;
+  }
+  const q = shuffled[currentIdx];
+  document.getElementById('q-week-badge').textContent = 'Week ' + q.week;
+  document.getElementById('q-idx-badge').textContent = 'Q' + (currentIdx + 1) + ' / ' + shuffled.length;
+  document.getElementById('q-text').textContent = q.q;
+  document.getElementById('feedback-box').style.display = 'none';
+  document.getElementById('next-wrap').style.display = 'none';
+
+  const wrap = document.getElementById('options-wrap');
+  wrap.innerHTML = '';
+  const letters = ['A','B','C','D','E'];
+  q.opts.forEach((opt, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'opt-btn';
+    btn.innerHTML = `<span class="opt-letter">${letters[i]}</span><span>${opt}</span>`;
+    btn.onclick = () => selectAnswer(i, q);
+    wrap.appendChild(btn);
+  });
+
+  updateProgress();
+  // slide-in animation
+  const card = document.getElementById('qcard');
+  card.style.animation = 'none';
+  card.offsetHeight;
+  card.style.animation = 'slideUp 0.35s ease both';
+}
+
+function selectAnswer(chosen, q) {
+  // Disable all buttons
+  document.querySelectorAll('.opt-btn').forEach(b => b.disabled = true);
+  const btns = document.querySelectorAll('.opt-btn');
+  const isCorrect = chosen === q.ans;
+  answered++;
+
+  if (isCorrect) {
+    new Audio('duolingo-correct.mp3').play()
+    correct++; streak++;
+    if (streak > bestStreak) bestStreak = streak;
+    btns[chosen].classList.add('correct');
+    btns[chosen].querySelector('.opt-letter').textContent = '✓';
+    showFeedback(true, q);
+    triggerConfetti();
+    const card = document.getElementById('qcard');
+    card.style.animation = 'cardPop 0.4s ease';
+  } else {
+    wrong++; streak = 0;
+    new Audio('duolingo-wrong.mp3').play()
+    btns[chosen].classList.add('wrong');
+    btns[chosen].querySelector('.opt-letter').textContent = '✗';
+    btns[q.ans].classList.add('correct');
+    btns[q.ans].querySelector('.opt-letter').textContent = '✓';
+    showFeedback(false, q);
+    const card = document.getElementById('qcard');
+    card.style.animation = 'cardShake 0.4s ease';
+  }
+
+  updateScores();
+  currentIdx++;
+  document.getElementById('next-wrap').style.display = 'block';
+}
+
+function showFeedback(isCorrect, q) {
+  const fb = document.getElementById('feedback-box');
+  const header = document.getElementById('fb-header');
+  const body = document.getElementById('fb-body');
+  fb.style.display = 'block';
+  if (isCorrect) {
+    fb.style.background = 'rgba(79,216,176,0.08)';
+    fb.style.border = '1px solid rgba(79,216,176,0.35)';
+    header.style.color = '#4fd8b0';
+    header.textContent = '✅ Correct! ' + getEncouragement();
+  } else {
+    fb.style.background = 'rgba(247,106,138,0.08)';
+    fb.style.border = '1px solid rgba(247,106,138,0.35)';
+    header.style.color = '#f76a8a';
+    header.textContent = '❌ Incorrect — here\'s what you need to know:';
+  }
+  body.textContent = q.explain;
+  fb.style.animation = 'slideUp 0.3s ease both';
+}
+
+function getEncouragement() {
+  const msgs = ['Well done!','Keep going!','Nailed it!','You got this!','Brilliant!','On fire! 🔥','Sharp!','Perfect!'];
+  return msgs[Math.floor(Math.random() * msgs.length)];
+}
+
+function nextQuestion() {
+  loadQuestion();
+}
+
+function updateScores() {
+  document.getElementById('score-correct').textContent = correct;
+  document.getElementById('score-wrong').textContent = wrong;
+  document.getElementById('score-streak').textContent = streak + (streak >= 3 ? '🔥' : '');
+  document.getElementById('score-total').textContent = answered;
+}
+
+function updateProgress() {
+  const total = shuffled.length;
+  const pct = total > 0 ? Math.round((currentIdx / total) * 100) : 0;
+  document.getElementById('prog-bar').style.width = pct + '%';
+  document.getElementById('prog-label').textContent = 'Question ' + (currentIdx + 1) + ' of ' + total;
+  document.getElementById('prog-pct').textContent = pct + '%';
+}
+
+function showResults() {
+  document.getElementById('qcard').style.display = 'none';
+  const rs = document.getElementById('results-screen');
+  rs.style.display = 'block';
+  const pct = Math.round((correct / answered) * 100);
+  let emoji, title, sub;
+  if (pct >= 90) { emoji = '🏆'; title = 'Outstanding!'; sub = `${correct}/${answered} correct (${pct}%) — You're exam-ready!`; triggerConfetti(); }
+  else if (pct >= 70) { emoji = '🎯'; title = 'Great Work!'; sub = `${correct}/${answered} correct (${pct}%) — Almost there, review the ones you missed!`; }
+  else if (pct >= 50) { emoji = '📚'; title = 'Keep Practicing!'; sub = `${correct}/${answered} correct (${pct}%) — Go through the notes and try again.`; }
+  else { emoji = '💪'; title = 'Don\'t Give Up!'; sub = `${correct}/${answered} correct (${pct}%) — Read the notes section carefully and retry!`; }
+  document.getElementById('results-emoji').textContent = emoji;
+  document.getElementById('results-title').textContent = title;
+  document.getElementById('results-sub').textContent = sub;
+}
+
+function restartQuiz() {
+  correct = 0; wrong = 0; streak = 0; answered = 0; currentIdx = 0;
+  updateScores();
+  document.getElementById('results-screen').style.display = 'none';
+  document.getElementById('qcard').style.display = 'block';
+  shuffled = shuffle(quizPool);
+  loadQuestion();
+}
+
+// ── Confetti ──
+function triggerConfetti() {
+  const canvas = document.getElementById('confetti-canvas');
+  const ctx = canvas.getContext('2d');
+  canvas.style.display = 'block';
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+  const particles = Array.from({length: 80}, () => ({
+    x: Math.random() * canvas.width,
+    y: Math.random() * -canvas.height * 0.3,
+    r: Math.random() * 7 + 3,
+    d: Math.random() * 3 + 1,
+    color: ['#7c6af7','#4fd8b0','#f7a26a','#f76a8a','#fff'][Math.floor(Math.random()*5)],
+    tilt: Math.random() * 10 - 5,
+    tiltSpeed: Math.random() * 0.1 + 0.05,
+    angle: 0
+  }));
+  let frame = 0;
+  function draw() {
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    particles.forEach(p => {
+      ctx.beginPath();
+      ctx.fillStyle = p.color;
+      ctx.ellipse(p.x, p.y, p.r, p.r*0.4, p.angle, 0, Math.PI*2);
+      ctx.fill();
+      p.y += p.d + 1;
+      p.x += Math.sin(frame * 0.02 + p.tilt) * 1.5;
+      p.angle += p.tiltSpeed;
+    });
+    frame++;
+    if (frame < 90) requestAnimationFrame(draw);
+    else { ctx.clearRect(0,0,canvas.width,canvas.height); canvas.style.display='none'; }
+  }
+  draw();
+}
+
+// Init
+shuffled = shuffle(quizPool);
+loadQuestion();
+</script>
+
+<div class="footer">
+  NPTEL 2026 · Emotional Intelligence · Exam Preparation Notes · All questions sourced from official assignment PDFs (Weeks 0–8)
+</div>
+
+</body>
+</html>
